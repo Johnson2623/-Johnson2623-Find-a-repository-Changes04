@@ -192,7 +192,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
   <label>個性類型<select id="type3"></select></label>
   <label>主題<select id="carea"></select></label>
  </div>
- <label id="mode44Wrap">想回答多少問題？（選「全部 64 卦」時適用；「起卦相關卦」自動精簡為核心 8 題）<select id="mode44"><option value="16" selected>核心問題(16題)</option><option value="32">快速了解（32題）</option><option value="64">一般了解（64題）</option><option value="128">深入了解（128題）</option></select></label><label style="display:block;margin-top:10px">比對卦象範圍（選「僅比對起卦相關卦」自動改為核心 8 題；選「全部 64 卦」則依上方題數出題）<select id="scope59"><option value="cast" selected>僅比對前次起卦相關卦（本／之／互／錯／綜卦）</option><option value="all">全部 64 卦（完整生活情境比對）</option></select></label><p id="scopeHint59" style="font-size:13.5px;color:var(--mute);margin:6px 0 8px"></p><div class="bar">
+ <label id="mode44Wrap">想回答多少問題？（選「全部 64 卦」時適用；「起卦相關卦」自動精簡為核心 8 題）<select id="mode44"><option value="16" selected>核心問題(16題)</option><option value="32">快速了解（32題）</option><option value="64">一般了解（64題）</option><option value="128">深入了解（128題）</option></select></label><label style="display:block;margin-top:10px">比對卦象範圍（選「僅比對起卦相關卦」自動改為核心 8 題；選「全部 64 卦」則依上方題數出題）<select id="scope59"><option value="cast">僅比對前次起卦相關卦（本／之／互／錯／綜卦）</option><option value="all" selected>全部 64 卦（完整生活情境比對）</option></select></label><p id="scopeHint59" style="font-size:13.5px;color:var(--mute);margin:6px 0 8px"></p><div class="bar">
   <div class="bar-info"><span id="ccount">已勾選 0 項（依實際經驗勾選，不必湊數）</span><span class="core-hint">5 級符合度計分；不確定及不適用不計分</span></div>
   <div class="bar-acts">
    <label class="core-toggle"><input type="checkbox" id="onlyCore"> 只看未回答題</label>
@@ -989,7 +989,7 @@ try{const s=localStorage.getItem(storage54);if(s){restore54(JSON.parse(s));}}cat
 
 let selectedPickLabel592='';
 // v5.9.1 方法一：起卦連動縮限（預設啟用，並精簡為最核心的 8 題）
-let scope59Mode = 'cast';
+let scope59Mode = 'all';
 let savedModeBeforeCast591 = $('mode44').value || '16';
 const CORE8_INDICES_591 = [
  [0, 1], // 行動力
@@ -1177,10 +1177,10 @@ restore54 = function(s){
 };
 const origFullReset57_59 = $('fullReset57').onclick;
 $('fullReset57').onclick = ()=>{
- scope59Mode = 'cast';
- if($('scope59'))$('scope59').value = 'cast';
+ scope59Mode = 'all';
+ if($('scope59'))$('scope59').value = 'all';
+ if($('mode44'))$('mode44').value = '16';
  origFullReset57_59();
- applyCore8Questions591(false);
  updateScopeHint59();
 };
 if(scope59Mode === 'cast'){
