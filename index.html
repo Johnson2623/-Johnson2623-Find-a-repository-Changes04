@@ -10,7 +10,7 @@
 .cascade58{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 @media (max-width:480px){.cascade58{grid-template-columns:1fr}}#days42 label{display:block;margin:10px 0}#panel-test h2{color:#7547a5}#panel-route h2{color:#a45b16}#panel-plan h2{color:#23744b}
 </style>
-<title>易經 × 九型人格智慧人生起卦工作室 v5.9.1 — 48大人生主題與六十四卦3,072組生活情境深度分析版</title>
+<title>易經 × 九型人格智慧人生起卦工作室 v5.9.2 — 48大人生主題與六十四卦3,072組生活情境深度分析版</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -128,7 +128,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 
 <main>
 <div class="top-head">
- <h1>易經 × 九型人格智慧人生起卦工作室 v5.9.1</h1>
+ <h1>易經 × 九型人格智慧人生起卦工作室 v5.9.2</h1>
  <div class="head-btns">
   <button type="button" class="theme-btn" id="legendBtn" aria-expanded="false" aria-controls="legendBar">🎨 色碼</button>
   <button type="button" class="theme-btn" id="themeBtn" aria-label="切換淺色或深色主題">☀️ 淺色</button>
@@ -192,7 +192,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
   <label>個性類型<select id="type3"></select></label>
   <label>主題<select id="carea"></select></label>
  </div>
- <label>想回答多少問題？<select id="mode44"><option value="16" selected>核心問題(16題)</option><option value="32">快速了解（32題）</option><option value="64">一般了解（64題）</option><option value="128">深入了解（128題）</option></select></label><label style="display:block;margin-top:10px">比對卦象範圍（方法一：起卦連動縮限）<select id="scope59"><option value="cast" selected>僅比對前次起卦相關卦（本／之／互／錯／綜卦）</option><option value="all">全部 64 卦（完整生活情境比對）</option></select></label><p id="scopeHint59" style="font-size:13.5px;color:var(--mute);margin:6px 0 8px"></p><div class="bar">
+ <label id="mode44Wrap">想回答多少問題？（選「全部 64 卦」時適用；「起卦相關卦」自動精簡為核心 8 題）<select id="mode44"><option value="16" selected>核心問題(16題)</option><option value="32">快速了解（32題）</option><option value="64">一般了解（64題）</option><option value="128">深入了解（128題）</option></select></label><label style="display:block;margin-top:10px">比對卦象範圍（選「僅比對起卦相關卦」自動改為核心 8 題；選「全部 64 卦」則依上方題數出題）<select id="scope59"><option value="cast" selected>僅比對前次起卦相關卦（本／之／互／錯／綜卦）</option><option value="all">全部 64 卦（完整生活情境比對）</option></select></label><p id="scopeHint59" style="font-size:13.5px;color:var(--mute);margin:6px 0 8px"></p><div class="bar">
   <div class="bar-info"><span id="ccount">已勾選 0 項（依實際經驗勾選，不必湊數）</span><span class="core-hint">5 級符合度計分；不確定及不適用不計分</span></div>
   <div class="bar-acts">
    <label class="core-toggle"><input type="checkbox" id="onlyCore"> 只看未回答題</label>
@@ -1032,6 +1032,9 @@ function applyCore8Questions591(preserveAnswers){
 }
 function updateScopeHint59(){
  const hint = $('scopeHint59');
+ const mSel = $('mode44'), mWrap = $('mode44Wrap');
+ if(mSel) mSel.disabled = (scope59Mode === 'cast');
+ if(mWrap) mWrap.style.opacity = (scope59Mode === 'cast') ? '0.62' : '1';
  if(!hint)return;
  const pool = getCastPool59();
  if(scope59Mode==='cast'){
