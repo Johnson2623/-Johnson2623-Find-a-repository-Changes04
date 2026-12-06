@@ -3,9 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0}.coin4{display:inline-block;border:2px solid #b78b38;border-radius:50%;padding:8px;color:var(--fg);background:var(--card)}#nav4{border:2px solid var(--now)}#nav4 label{display:block;margin-bottom:8px}
-.q54[hidden]{display:none!important}.answers54{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.answers54 button{min-height:44px;white-space:normal}.answers54 button[aria-pressed=true]{background:#6940a5;color:white}#days42 label{display:block;margin:10px 0}#panel-test h2{color:#7547a5}#panel-route h2{color:#a45b16}#panel-plan h2{color:#23744b}
+.q54[hidden]{display:none!important}.answers54{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}.answers54 button{min-height:42px;padding:6px 4px;font-size:13px;white-space:normal;line-height:1.25}.answers54 button.ans-alt{grid-column:span 2;background:var(--bg);color:var(--mute);font-size:13px;min-height:36px}.answers54 button.ans-alt:last-child{grid-column:span 3}.answers54 button[aria-pressed=true]{background:#6940a5!important;color:#fff!important;border-color:#6940a5!important}
+@media (max-width:420px){.answers54{grid-template-columns:repeat(3,minmax(0,1fr))}.answers54 button.ans-alt{grid-column:span 1}.answers54 button.ans-alt:last-child{grid-column:span 2}}
+.toast58{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:999;max-width:90vw;text-align:center}
+.toast58.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.cascade58{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+@media (max-width:480px){.cascade58{grid-template-columns:1fr}}#days42 label{display:block;margin:10px 0}#panel-test h2{color:#7547a5}#panel-route h2{color:#a45b16}#panel-plan h2{color:#23744b}
 </style>
-<title>易經 × 九型人格智慧人生起卦工作室 v5.7 — 48大人生主題與六十四卦3,072組生活情境深度分析版</title>
+<title>易經 × 九型人格智慧人生起卦工作室 v5.8 — 48大人生主題與六十四卦3,072組生活情境深度分析版</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -123,7 +128,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 
 <main>
 <div class="top-head">
- <h1>易經 × 九型人格智慧人生起卦工作室 v5.7</h1>
+ <h1>易經 × 九型人格智慧人生起卦工作室 v5.8</h1>
  <div class="head-btns">
   <button type="button" class="theme-btn" id="legendBtn" aria-expanded="false" aria-controls="legendBar">🎨 色碼</button>
   <button type="button" class="theme-btn" id="themeBtn" aria-label="切換淺色或深色主題">🌓 自動</button>
@@ -148,7 +153,13 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 <div id="panel-cast" class="panel" role="tabpanel">
  <p>心裡想好一個問題，由下往上抽六爻。<span style="color:var(--accent)">可從48 大主題任選一題（一次限選一題），或直接自行輸入問題</span>；不選不填直接起卦，會顯示目前主題解讀，並同步對照你所選的九型人格視角。</p>
  <label style="display:block;margin-bottom:12px">選擇最像自己的個性（各頁同步）<select id="type2"></select></label>
- <label>我想問哪一類事情<select id="group"></select></label><label style="display:block;margin-bottom:12px">我的心情與想法（可自動推薦）<select id="inner"><option value="auto">智慧推薦</option></select></label><div class="pick" id="qs" style="margin-bottom:10px"></div>
+ <div class="cascade58">
+  <label>1. 問題大類（14 類）<select id="group"></select></label>
+  <label>2. 具體人生主題（48 項）<select id="topicSelect58"></select></label>
+ </div>
+ <label style="display:block;margin-bottom:10px">3. 選擇反思問題（選填，不選則依上方主題解讀）<select id="singleQ58"><option value="">請選擇反思問題（可不選）</option></select></label>
+ <label style="display:block;margin-bottom:12px">內在心情與想法視角（可自動推薦）<select id="inner"><option value="auto">智慧推薦</option></select></label>
+ <div id="qs" hidden></div>
  <label class="custom-q" id="customQWrap">或自行輸入想問的問題（選填，輸入後會自動清除上方下拉選項）<input type="text" id="customQ" placeholder="例如：我該接下這個新專案嗎？" maxlength="500"></label>
  <div id="customAreaWrap55" hidden style="margin-bottom:10px"><label style="font-size:14px;color:var(--me);font-weight:700">自訂提問對照的人生主題（各頁同步）<select id="customArea55"></select></label></div>
  <div class="bar"><span id="qhint">未選特定問題（顯示目前主題解讀）</span><button type="button" class="sub" id="clearQ">清除問題</button></div>
@@ -195,6 +206,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 </div>
 
 <div id="panel-plan" class="panel" role="tabpanel" hidden><h2>把想法變成行動</h2><p>整合目前同一主題的結果。未完成的步驟會清楚標示，不會假裝已有結果。</p><div id="combined42"></div><h3>我的七天行動計畫</h3><p>依現實情況調整，勾選完成的事項。內容只保留在本次開啟期間。</p><div id="days42"></div><label>我想補充的事情<textarea id="note42" rows="3" style="width:100%"></textarea></label><button id="copy42" type="button">複製綜合分析與行動計畫</button><p id="copyStatus42" aria-live="polite"></p></div><footer>紅色為變爻（老陰、老陽），之卦（象徵性轉變方向）是變爻陰陽反轉的結果。結果為隨機抽樣，僅供娛樂與反思，不具預測力。陰陽五行以下卦為內、上卦為外解讀，不同於梅花易數的體用法。48 主題內容為內在成長與外在生活領域的規則化反思延伸，非獨立驗證的人格模型。詮釋是依卦義做的現代解讀，不含卦辭、爻辭；若關係中有暴力或安全疑慮，請直接求助。</footer>
+<div id="toast58" class="toast58" role="status" aria-live="polite"></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -344,7 +356,7 @@ $("customQ").addEventListener("input",()=>{
  $("out").innerHTML="";
  updateQHint();
 });
-$("clearQ").onclick=()=>{AREAS.forEach((_,j)=>{$("q"+j).value=""});$("customQ").value="";$("out").innerHTML="";updateQHint()};
+$("clearQ").onclick=()=>{AREAS.forEach((_,j)=>{$("q"+j).value=""});if($("singleQ58"))$("singleQ58").value="";$("customQ").value="";lastCast58=null;$("out").innerHTML="";$("coins4").innerHTML="";updateQHint()};
 
 const toss4=()=>Array.from(crypto.getRandomValues(new Uint8Array(3)),n=>2+(n&1));
 let throws4=[];
@@ -367,13 +379,20 @@ function hexFullName(bits){
  const lo=bits&7,up=bits>>3,n=KW[lo][up];
  return {lo,up,n,short:N[n-1],full:lo===up?T[lo]+"為"+S[lo]:S[up]+S[lo]+N[n-1]};
 }
-function card(label,bits,vals,subtitle,shiftNote){
- const f=hexFullName(bits);
- let h=`<section><p>${label}・第 ${f.n} 卦</p><h2>${f.full}</h2><p>上${T[f.up]}下${T[f.lo]}</p>`;
+let toastTimer58=null;
+function showToast58(msg){
+ const el=$("toast58");if(!el)return;
+ el.textContent=msg;el.classList.add("show");
+ clearTimeout(toastTimer58);
+ toastTimer58=setTimeout(()=>el.classList.remove("show"),2200);
+}
+function card(label,bits,vals,subtitle,shiftNote,kind){
+ const f=hexFullName(bits), kCls=kind?` class="k-${kind}"`:"";
+ let h=`<section${kCls}><p>${label}・第 ${f.n} 卦</p><h2>${f.full}</h2><p>上${T[f.up]}下${T[f.lo]}</p>`;
  if(subtitle)h+=`<p class="shift-tag"><b>${subtitle}</b></p>`;
  for(let i=5;i>=0;i--){const yang=bits>>i&1,v=vals&&vals[i],c=v===6||v===9||v==="x";
   h+=`<div class="row${c?" chg":""}"><span>${["初","二","三","四","五","上"][i]}爻</span><span class="yao"><i></i>${yang?"":"<i></i>"}</span><span>${v?{6:"老陰",7:"少陽",8:"少陰",9:"老陽",x:"已變"}[v]:""}</span></div>`}
- if(shiftNote)h+=`<p class="wx ${shiftNote.startsWith("相較起點")?"k-next":""}">${shiftNote}</p>`;
+ if(shiftNote)h+=`<p class="wx ${kind?"k-"+kind:(shiftNote.startsWith("相較起點")?"k-next":"")}">${shiftNote}</p>`;
  return h+wuxing(bits)+"</section>";
 }
 
@@ -479,12 +498,14 @@ function renderEnneagramLink(a,x){
  return {html,text,chgGuide};
 }
 
-function cast(){
+let lastCast58=null;
+function cast(reuse58){
  const custom=$("customQ").value.trim();
  const k=custom?-1:AREAS.findIndex((_,j)=>$("q"+j).value);
  asked=custom?{k:+$("area").value,q:custom}:(k<0?null:{k,q:$("q"+k).value});
- throws4=[]; const m=document.querySelector("[name=m]:checked").value, v=[...Array(6)].map(()=>draw(m));
- let a=0,x=0;v.forEach((y,i)=>{if(y%2)a|=1<<i;if(y===6||y===9)x|=1<<i});
+ let m,v,a,x;
+ if(reuse58&&lastCast58){({m,v,a,x,throws:throws4}=lastCast58);}
+ else{throws4=[];m=document.querySelector("[name=m]:checked").value;v=[...Array(6)].map(()=>draw(m));a=0;x=0;v.forEach((y,i)=>{if(y%2)a|=1<<i;if(y===6||y===9)x|=1<<i});lastCast58={m,v,a,x,throws:throws4.slice()};}
  $("coins4").innerHTML=throws4.length?`<section><h3>${m==="shell"?"龜殼搖錢模擬":"三枚銅錢"}・六次擲錢紀錄</h3>${throws4.map((c,i)=>`<p>${POS[i]}爻：${c.map(n=>`<span class="coin4">${n===2?"反":"正"} ${n}</span>`).join(" ")} → ${v[i]}</p>`).join("")}</section>`:"";
  const qLabel=asked?(asked.k<0?"自訂提問":AREAS[asked.k]):"";
  const link=renderEnneagramLink(a,x);
@@ -492,8 +513,8 @@ function cast(){
  const hIdxA=hexFullName(a).n-1, hIdxB=x?hexFullName(a^x).n-1:null;
  $("out").innerHTML=
   (asked?`<section style="grid-column:1/-1"><p>你的問題・${qLabel}</p><h2>${escHtml(asked.q)}</h2></section>`:"")
-  +card("本卦",a,v).replace("</section>",explain(a,"本卦：看目前的處境。")+"</section>")
-  +(x?card('之卦<span class="term-note">象徵性轉變方向</span>',a^x).replace("</section>",explain(a^x,"之卦（象徵性轉變方向）：看變爻之後象徵性轉變方向。")+"</section>"):`<section class="k-now"><p class="k-now">無變爻・守本卦</p><h2 class="k-now">無變爻（不代表現實穩定）</h2><p>目前沒有變爻，重點先看本卦的當下狀態與應對。</p></section>`)
+  +card("本卦",a,v,null,null,"now").replace("</section>",explain(a,"本卦：看目前的處境。")+"</section>")
+  +(x?card('之卦<span class="term-note">象徵性轉變方向</span>',a^x,null,null,null,"next").replace("</section>",explain(a^x,"之卦（象徵性轉變方向）：看變爻之後象徵性轉變方向。")+"</section>"):`<section class="k-now"><p class="k-now">無變爻・守本卦</p><h2 class="k-now">無變爻（不代表現實穩定）</h2><p>目前沒有變爻，重點先看本卦的當下狀態與應對。</p></section>`)
   +link.html.replace('</div>\n </section>',` <button type="button" class="jump-btn" data-adopt-cast="${hIdxA}">✨ 以本次本卦【${N[hIdxA]}卦】生成專屬改善與行動計畫</button>${hIdxB!==null?` <button type="button" class="jump-btn" data-adopt-cast="${hIdxB}">或改用之卦【${N[hIdxB]}卦】帶入</button>`:""}</div>\n </section>`)
   +`<details style="grid-column:1/-1;margin-top:4px"><summary style="cursor:pointer;font-weight:700;color:var(--mute);padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px">展開延伸參考卦象（互卦・錯卦・綜卦）</summary><div class="out" style="margin-top:10px">${card("互卦",((a>>1)&7)|(((a>>2)&7)<<3))+card("錯卦",a^63)+card("綜卦",Array.from({length:6},(_,i)=>((a>>i)&1)<<(5-i)).reduce((u,v)=>u|v,0))}</div></details>`;
 
@@ -584,9 +605,9 @@ function route(){
  const countDiff=b=>[0,1,2,3,4,5].filter(i=>(a^b)>>i&1).length;
  const to=(label,name,text)=>{
   const b=bitsOf(name), v=[0,1,2,3,4,5].map(i=>(a^b)>>i&1?"x":0), cnt=countDiff(b);
-  return card(label,b,v,text,`相較起點，共變 ${cnt} 爻（${cnt>=4?"結構翻轉較大":cnt>=2?"內外明顯調整":"局部微調"}）`);
+  return card(label,b,v,text,`相較起點，共變 ${cnt} 爻（${cnt>=4?"結構翻轉較大":cnt>=2?"內外明顯調整":"局部微調"}）`,label.startsWith("照平常")?"habit":"adj");
  };
- $("route").innerHTML=card("起點卦象",a,null,"目前的出發點與基礎狀態","起點基準卦")+to("照平常做法的卦象",h,ht)+to("改變做法的卦象",g,gt);
+ $("route").innerHTML=card("起點卦象",a,null,"目前的出發點與基礎狀態","起點基準卦","now")+to("照平常做法的卦象",h,ht)+to("改變做法的卦象",g,gt);
 }
 
 const everydayTypes=["太要求自己","太在意別人的需要","太在意成果","太在意感受","想太久才行動","擔心太多","急著找新選擇","太想自己做主","怕起衝突"]; const TQ=TYPES.map((type,t)=>TOPICS.map(([n,a,b,c])=>[`關於${n}，我會不會${everydayTypes[t]}？`,`這件事讓我最在意什麼？`,`我有沒有聽聽別人的想法？`,`我可以找誰幫忙？`,`我可以怎麼${b}？`,`今天我能先做什麼？`]));
@@ -601,7 +622,8 @@ function fill(){
   const rel=document.createElement("optgroup");rel.label="【通用問題】日常狀態與關係互動";
   Q[k].slice(10).forEach(q=>rel.append(new Option(q,q)));
   el.append(own,dir,rel);el.value=""});
- $("out").innerHTML="";
+ if($("topicSelect58"))syncSingleQ58(+$("topicSelect58").value);
+ if(lastCast58&&$("out").innerHTML.trim()){renderCastFull58(true);showToast58("✓ 已依新個性重新解析目前卦象");}else{$("out").innerHTML="";}
  updateQHint();
 }
 
@@ -673,17 +695,6 @@ N.forEach((name,idx)=>{
 // 1～9 型各型專屬同分辨析：[卦A, 卦B, 辨析提問]
 Object.keys(SCEN).forEach(name=>{const old=SCEN[name].slice();SCEN[name]=TOPICS.map(([n,a,b,c],k)=>old[MAP[k]].map(q=>q+`（請只勾選與「${n}」實際相關的經驗）`))});
 Object.keys(WEEK).forEach(name=>{const old=WEEK[name].slice();WEEK[name]=TOPICS.map(([n,a,b,c],k)=>`${c}；卦象參考：${old[MAP[k]]}`)});
-const PAIR_BY_TYPE=[
- [["蠱","艮","還在反覆修改、想辦法補救嗎？還在改偏蠱，已經僵住不動偏艮。"],["節","坎","是自己訂了太多規矩，還是已經被現實壓力淹沒？前者偏節，後者偏坎。"]],
- [["坤","剝","配合別人時心裡還算甘願，還是已經覺得被掏空、想退縮？前者偏坤，後者偏剝。"],["咸","大過","是在敏銳回應對方需求，還是已經攬太多事快撐不住？前者偏咸，後者偏大過。"]],
- [["大有","大壯","資源與成果還穩穩在手上，還是已經衝太快、開始硬碰硬？前者偏大有，後者偏大壯。"],["晉","未濟","正在一步步推進目標，還是舊的沒收尾就又開新戰場？前者偏晉，後者偏未濟。"]],
- [["明夷","賁","是把受傷與低落藏在心底，還是用精緻或忙碌來包裝情緒？前者偏明夷，後者偏賁。"],["離","旅","是渴望被深刻理解、尋求共鳴，還是覺得格格不入、想抽離現場？前者偏離，後者偏旅。"]],
- [["大畜","艮","還在學、有下一步嗎？有偏大畜，沒有偏艮。"],["大畜","蠱","累積的是實力，還是欠著的事？實力偏大畜，欠事偏蠱。"]],
- [["坎","困","是面對現實風險在找對策，還是腦中反覆演練最壞情況而動彈不得？前者偏坎，後者偏困。"],["需","小畜","是在等時機與資訊齊全，還是因為顧慮太多、處處自我設限？前者偏需，後者偏小畜。"]],
- [["豫","震","是對新點子充滿熱情，還是因為怕無聊、受挫而急著跳往下一件事？前者偏豫，後者偏震。"],["兌","歸妹","是在享受輕鬆愉快的互動，還是還沒想清楚條件就衝動答應？前者偏兌，後者偏歸妹。"]],
- [["大壯","豐","是氣勢正強、準備出手，還是把攤子鋪得太大、快超出負荷？前者偏大壯，後者偏豐。"],["乾","夬","是主導全局、扛起責任，還是沒耐性聽解釋、急著立刻攤牌？前者偏乾，後者偏夬。"]],
- [["坤","剝","是在順應大家、配合節奏，還是自己的想法與目標已經悄悄不見？前者偏坤，後者偏剝。"],["泰","需","是氣氛融洽、順其自然，還是因為太舒服而把該做的事一直往後拖？前者偏泰，後者偏需。"]]
-];
 
 // 依目前選定的個性類型動態取得該型「現況定卦」的卦象清單與路線
 function currentTypeData(){
@@ -701,8 +712,6 @@ function fmtScen(text){
  return p.length>1?`<b class="ck-k">【${p[0]}】</b>${p[1]}`:text;
 }
 const scen=(name,k)=>SCEN[name][k];
-const diff=(x,y)=>{const a=bitsOf(x),b=bitsOf(y);return [0,1,2,3,4,5].filter(i=>(a^b)>>i&1).map(i=>POS[i]+"爻").join("、")};
-const list=a=>`<ul>${a.map(t=>`<li>${fmtScen(t)}</li>`).join("")}</ul>`;
 const habits44=[
 ['把事情做好','要求每件事都符合標準','接受小缺點'],['照顧別人的需要','勉強自己答應別人','說出自己的需要'],['把目標完成','只用成果衡量自己','重視休息與真實感受'],['重視自己的感受','反覆想著不如意的事','接納平凡的日子'],['先弄清楚事情','一直蒐集資料而不行動','先試一個小步驟'],['先確認安全','反覆擔心最壞的情況','分清事實與猜測'],['尋找新的可能','遇到無聊就換方向','把手上的事情做完'],['自己承擔責任','急著替別人做決定','先聽別人的想法'],['維持大家和氣','為避免爭執而不說話','溫和說出自己的意見']];
 const frames44=[
@@ -743,7 +752,7 @@ function syncArea(val){
  $("group").value=groupOf(+val);showGroup();
  $("area").value=val;
  $("carea").value=val;
- if($("customArea55"))$("customArea55").value=val;
+ if($("customArea55"))$("customArea55").value=val;if($("topicSelect58")){rebuildTopicSelect58(groupOf(+val));$("topicSelect58").value=val;syncSingleQ58(+val);}
  route();detail();checks();
  if($("customQ").value.trim())updateQHint();
 }
@@ -756,8 +765,31 @@ AREAS.forEach((_,k)=>$("q"+k).addEventListener("change",()=>{if($("q"+k).value)s
 
 // 依內容性質上色：同一類項目顏色相同
 GROUPS.forEach((g,i)=>$("group").add(new Option(g,i)));
-function showGroup(){document.querySelectorAll('#qs label').forEach(l=>l.hidden=+l.dataset.group!==+$("group").value)}
-$("group").onchange=()=>{$("clearQ").click();syncArea(String(groupStart(+$ ("group").value)));showGroup()};showGroup();
+
+function rebuildTopicSelect58(g){
+ const ts=$("topicSelect58");if(!ts)return;
+ ts.innerHTML="";
+ AREAS.forEach((a,k)=>{if(groupOf(k)===g)ts.add(new Option(a,k));});
+}
+function syncSingleQ58(k){
+ const src=$("q"+k), dst=$("singleQ58");
+ if(!src||!dst)return;
+ dst.innerHTML=src.innerHTML;
+ dst.value=src.value;
+}
+$("topicSelect58").onchange=()=>{
+ const k=+$("topicSelect58").value;
+ $("clearQ").click();
+ syncArea(String(k));
+ syncSingleQ58(k);
+};
+$("singleQ58").onchange=()=>{
+ const k=+$("topicSelect58").value;
+ const src=$("q"+k);
+ if(src){src.value=$("singleQ58").value;src.dispatchEvent(new Event("change"));}
+};
+function showGroup(){const g=+$("group").value;document.querySelectorAll('#qs label').forEach(l=>l.hidden=+l.dataset.group!==g);rebuildTopicSelect58(g);if($("topicSelect58").options.length){$("topicSelect58").value=String(+$("area").value);syncSingleQ58(+$("area").value);}}
+$("group").onchange=()=>{const g=+$("group").value;const start=groupStart(g);$("clearQ").click();rebuildTopicSelect58(g);$("topicSelect58").value=String(start);syncArea(String(start));syncSingleQ58(start);};showGroup();
 const KINDS=[[/^(本卦|起點|目前較像|一、|位置與路線)/,"now"],[/^之卦/,"next"],[/^(照慣性|慣性|二、|退回提醒)/,"habit"],[/^(調整後|成長|三、|四、|本週一件事|可轉向)/,"adj"],[/^(你的問題|你的依據)/,"me"]];
 const kindOf=t=>(KINDS.find(x=>x[0].test(t))||[])[1];
 function paint(){
@@ -784,7 +816,7 @@ const mo=new MutationObserver(paint);
 ["out","route","detail","cresult"].forEach(id=>mo.observe($(id),{childList:true,subtree:true}));
 
 // 初始化
-TOPICS.slice(0,24).forEach((x,i)=>$("inner").add(new Option(x[0],i))); $("inner").onchange=()=>{$("out").innerHTML=""};
+TOPICS.slice(0,24).forEach((x,i)=>$("inner").add(new Option(x[0],i))); $("inner").onchange=()=>{if(lastCast58&&$("out").innerHTML.trim()){renderCastFull58(true);showToast58("✓ 已依新選擇的心情視角重新解析卦象");}};
 syncType("0"); syncArea("24");
 paint();
 
@@ -796,8 +828,9 @@ const periods4=["目前","未來一週","未來一個月","未來三個月","未
 [["scene4",scenes4],["mode4",modes4],["period4",periods4]].forEach(([id,arr])=>arr.forEach((x,i)=>$(id).add(new Option(x,i))));
 function preview4(){const e=$("event4").value.trim(), q=`關於「${e||scenes4[+$ ("scene4").value]}」，想了解${periods4[+$ ("period4").value]}的情況，${prompts4[+$ ("mode4").value]}`;$("preview4").textContent=q;$("quality4").textContent=/癌症|死亡|股票|樂透|官司|自殺|背叛|疾病/.test(e)?"提醒：不可用卦象判定疾病、他人行為、投資或法律結果；請核對事實並尋求專業協助。":e.length<4?"建議補充一件發生了什麼事，避免同時詢問多件事。":"已包含事件、時間及我想知道什麼；仍需以事實檢驗。";return q}
 ["scene4","mode4","period4","event4"].forEach(id=>$(id).addEventListener("input",preview4));
-$("apply4").onclick=()=>{$("customQ").value=preview4();$("customQ").dispatchEvent(new Event("input"));};
-const cast4=cast;$("go").onclick=()=>{cast4();const pos=["開始與動機","基礎與資源","瓶頸與衝突","外在環境與合作","決策與責任","收尾與分寸"];const labels=["本卦：檢視現況","變卦：準備可能變化","互卦：探索未注意因素","錯卦：考慮相反觀點","綜卦：重新理解立場"];$("out").insertAdjacentHTML("beforeend",`<details style="grid-column:1/-1"><summary style="cursor:pointer;font-weight:700;color:var(--adj);padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px">展開六爻位置與五卦反思導航</summary><section class="link-card k-adj" style="margin-top:8px"><h2>六爻與五卦反思導航</h2>${labels.map(x=>`<p>${x}</p>`).join("")}<h3>六爻位置（現代反思模型）</h3>${pos.map((x,i)=>`<p>${POS[i]}爻：${x}${throws4[i]&&[6,9].includes(throws4[i].reduce((a,b)=>a+b,0))?"・動爻":""}</p>`).join("")}<p>請記錄一項可驗證事實、一項替代解釋及一項本週行動。</p></section></details>`);};
+$("apply4").onclick=()=>{$("customQ").value=preview4();$("customQ").dispatchEvent(new Event("input"));showToast58("✓ 已套用至自訂提問");};
+function renderCastFull58(reuse){cast(reuse);const pos=["開始與動機","基礎與資源","瓶頸與衝突","外在環境與合作","決策與責任","收尾與分寸"];const labels=["本卦：檢視現況","變卦：準備可能變化","互卦：探索未注意因素","錯卦：考慮相反觀點","綜卦：重新理解立場"];$("out").insertAdjacentHTML("beforeend",`<details style="grid-column:1/-1"><summary style="cursor:pointer;font-weight:700;color:var(--adj);padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px">展開六爻位置與五卦反思導航</summary><section class="link-card k-adj" style="margin-top:8px"><h2>六爻與五卦反思導航</h2>${labels.map(x=>`<p>${x}</p>`).join("")}<h3>六爻位置（現代反思模型）</h3>${pos.map((x,i)=>`<p>${POS[i]}爻：${x}${throws4[i]&&[6,9].includes(throws4[i].reduce((a,b)=>a+b,0))?"・動爻":""}</p>`).join("")}<p>請記錄一項可驗證事實、一項替代解釋及一項本週行動。</p></section></details>`);saved42.cast=SUMMARIES.cast;render42();}
+$("go").onclick=()=>{ensure42();renderCastFull58(false);showToast58("✓ 起卦完成！已同步更新九型對照");};
 preview4();
 // 整合流程：以同一個性與主題為範圍，保留結果快照。
 const key42=()=>[$("type").value,$("area").value,$("inner").value,$("customQ").value,...AREAS.map((_,i)=>$("q"+i).value)].join("|");
@@ -811,7 +844,7 @@ if(!$("days42").children.length){const tasks=days42.slice();tasks[4]=`嘗試一�
 function next42(id,label,target){const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.next42=target;$(id).append(b)}
 next42("panel-cast","下一步：了解自己的現況","test");next42("panel-test","下一步：找改善方法","route");
 const rb=document.createElement("button");rb.type="button";rb.textContent="採用改善方向，前往行動計畫";$("panel-route").append(rb);rb.onclick=()=>{ensure42();saved42.route=SUMMARIES.route;$("days42").innerHTML="";switchTab("plan");render42()};
-const oldGo42=$("go").onclick;$("go").onclick=()=>{ensure42();oldGo42();saved42.cast=SUMMARIES.cast;render42()};
+
 const oldJudge42=$("judge").onclick;$("judge").onclick=()=>{ensure42();oldJudge42();saved42.test=SUMMARIES.test;render42()};
 $("checks").addEventListener("change",()=>{saved42.test="";render42()});$("clearC").addEventListener("click",()=>{saved42.test="";render42()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-next42]");if(b){switchTab(b.dataset.next42);render42()}else if(e.target.closest("[data-tab]"))render42()});
@@ -839,7 +872,7 @@ function recommend43(){
  // 事件僅作提示，不替使用者捏造經歷。
  $('event4').value='';$('event4').placeholder='例如：'+d[5];
  const sel=$('q'+d[0]);if(!Array.from(sel.options).some(o=>o.value===d[6]))sel.add(new Option('個性推薦｜'+d[6],d[6]),1);
- sel.value=d[6];$('customQ').value='';updateQHint();preview4();$('coins4').innerHTML='';
+ sel.value=d[6];if($('topicSelect58')){$('topicSelect58').value=String(d[0]);syncSingleQ58(d[0]);}$('customQ').value='';updateQHint();preview4();$('coins4').innerHTML='';
  hint43.textContent='依「'+TYPES[t]+'」推薦：'+AREAS[d[0]]+'。可自行更改任何選項。';
  render42();
 }
@@ -918,24 +951,24 @@ const labels54=[['yes','非常符合'],['mostly','大致符合'],['half','有時
 const val54={yes:100,mostly:75,half:50,little:25,no:0};
 let cursor54=0, single54=true, selected54=null, castPickedHex56=null, plans54={}, restoring54=false;
 const storage54='yi54-session';
-const tools54=document.createElement('div');tools54.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><button id="toggle54" class="sub" type="button">切換全部題目</button> <button id="prev54" class="sub" type="button">← 上一題</button> <button id="next54" class="sub" type="button">下一題 →</button></div><div id="jumpGrid56" class="q-jump-grid" aria-label="題號快速跳轉"></div><p id="status54" aria-live="polite" style="margin:4px 0 8px"></p>';$('checks').before(tools54);
+const tools54=document.createElement('div');tools54.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><button id="toggle54" class="sub" type="button">切換全部題目</button> <button id="prev54" class="sub" type="button">← 上一題</button> <button id="next54" class="sub" type="button">下一題 →</button> <button id="fillNa58" class="sub" type="button" hidden>其餘未答標為不適用</button></div><div id="jumpGrid56" class="q-jump-grid" aria-label="題號快速跳轉"></div><p id="status54" aria-live="polite" style="margin:4px 0 8px"></p>';$('checks').before(tools54);
 
 function persist54(){if(restoring54)return;try{localStorage.setItem(storage54,JSON.stringify(snapshot54()));}catch(e){$('status54').textContent='本機儲存不可用，請使用備份。';}}
-function snapshot54(){return {version:54,type:$('type').value,area:$('area').value,mode:$('mode44').value,items:items5.map(q=>({d:q.d,id:q.id,q:q.q,a:q.a})),plans:plans54,note:$('note42').value,period:period5.value,selected54,castPickedHex56};}
+function snapshot54(){return {version:54,type:$('type').value,area:$('area').value,mode:$('mode44').value,items:items5.map(q=>({d:q.d,id:q.id,q:q.q,a:q.a})),plans:plans54,note:$('note42').value,period:period5.value,selected54,castPickedHex56,cursor54,single54};}
 function invalidate54(){result5=null;selected54=null;SUMMARIES.test='';saved42.test='';if(castPickedHex56===null){SUMMARIES.route='';saved42.route='';}$('cresult').innerHTML='';$('cstale').style.display='block';showRoute5();render42();}
-function renderQuestions54(){cursor54=Math.max(0,Math.min(cursor54,items5.length-1));$('checks').innerHTML=items5.map((q,i)=>`<div class="ck q54" ${single54&&i!==cursor54||$('onlyCore').checked&&q.a&&!single54?'hidden':''}><strong>${i+1}. ${escHtml(q.q)}</strong><div class="answers54">${labels54.map(([v,l])=>`<button type="button" class="sub" data-answer54="${v}" data-index54="${i}" aria-pressed="${q.a===v}">${l}</button>`).join('')}</div></div>`).join('');$('jumpGrid56').innerHTML=items5.map((q,i)=>`<button type="button" class="q-jump-btn${q.a?' is-answered':''}${single54&&i===cursor54?' is-current':''}" data-jumpq56="${i}" title="跳至第 ${i+1} 題">${i+1}</button>`).join('');const answeredCnt=items5.filter(q=>q.a).length;$('ccount').textContent=`已回答 ${answeredCnt}／${items5.length} 題`; $('status54').textContent=`第 ${cursor54+1} 題／${items5.length}（尚餘 ${items5.length-answeredCnt} 題未答）`;$('prev54').disabled=cursor54===0;$('next54').disabled=cursor54===items5.length-1;$('toggle54').textContent=single54?'切換全部題目':'切換逐題回答';}
+function renderQuestions54(){cursor54=Math.max(0,Math.min(cursor54,items5.length-1));$('checks').innerHTML=items5.map((q,i)=>`<div class="ck q54" ${single54&&i!==cursor54||$('onlyCore').checked&&q.a&&!single54?'hidden':''}><strong>${i+1}. ${escHtml(q.q)}</strong><div class="answers54">${labels54.map(([v,l],idx)=>`<button type="button" class="sub${idx>=5?' ans-alt':''}" data-answer54="${v}" data-index54="${i}" aria-pressed="${q.a===v}">${l}</button>`).join('')}</div></div>`).join('');$('jumpGrid56').innerHTML=items5.map((q,i)=>`<button type="button" class="q-jump-btn${q.a?' is-answered':''}${single54&&i===cursor54?' is-current':''}" data-jumpq56="${i}" title="跳至第 ${i+1} 題">${i+1}</button>`).join('');const answeredCnt=items5.filter(q=>q.a).length,remainCnt=items5.length-answeredCnt,rNow=score5(items5),canQuickFinish=remainCnt>0&&rNow.counts.every(Boolean)&&rNow.n>=Math.ceil(+$('mode44').value/2);$('fillNa58').hidden=!canQuickFinish;$('ccount').textContent=`已回答 ${answeredCnt}／${items5.length} 題`; $('status54').textContent=`第 ${cursor54+1} 題／${items5.length}（尚餘 ${remainCnt} 題未答）`;$('prev54').disabled=cursor54===0;$('next54').disabled=cursor54===items5.length-1;$('toggle54').textContent=single54?'切換全部題目':'切換逐題回答';}
 renderQuestions5=renderQuestions54;filter5=renderQuestions54;updateCheckCount=()=>{$('ccount').textContent=`已回答 ${items5.filter(q=>q.a).length}／${items5.length} 題`;};
-$('jumpGrid56').onclick=e=>{const b=e.target.closest('[data-jumpq56]');if(!b)return;single54=true;cursor54=+b.dataset.jumpq56;renderQuestions54();};
+$('jumpGrid56').onclick=e=>{const b=e.target.closest('[data-jumpq56]');if(!b)return;single54=true;cursor54=+b.dataset.jumpq56;renderQuestions54();persist54();};$('fillNa58').onclick=()=>{items5.forEach(q=>{if(!q.a)q.a='na';});renderQuestions54();persist54();showToast58('✓ 已將其餘未答題標記為不適用');$('judge').scrollIntoView({behavior:'smooth',block:'center'});};
 $('checks').onchange=null;$('checks').onclick=e=>{const b=e.target.closest('[data-answer54]');if(!b)return;const idx=+b.dataset.index54;const wasEmpty=!items5[idx].a;items5[idx].a=b.dataset.answer54;invalidate54();if(single54){if(idx===items5.length-1){renderQuestions54();persist54();$('judge').scrollIntoView({behavior:'smooth',block:'center'});return;}if(wasEmpty||idx<items5.length-1)cursor54=Math.min(items5.length-1,idx+1);}renderQuestions54();persist54();};
-$('toggle54').onclick=()=>{single54=!single54;renderQuestions54()};$('prev54').onclick=()=>{cursor54--;renderQuestions54()};$('next54').onclick=()=>{cursor54++;renderQuestions54()};$('onlyCore').onchange=renderQuestions54;
+$('toggle54').onclick=()=>{single54=!single54;renderQuestions54();persist54()};$('prev54').onclick=()=>{cursor54--;renderQuestions54();persist54()};$('next54').onclick=()=>{cursor54++;renderQuestions54();persist54()};$('onlyCore').onchange=renderQuestions54;
 score5=function(items){let sums=Array(12).fill(0),counts=Array(12).fill(0);for(const q of items)if(q.d!==undefined&&Object.hasOwn(val54,q.a)){counts[q.d]++;sums[q.d]+=val54[q.a];}const values=sums.map((v,i)=>counts[i]?v/counts[i]:null),extra=items.filter(q=>q.h!==undefined&&Object.hasOwn(val54,q.a));const ranks=profiles5.map((p,i)=>{const base=100-values.reduce((s,v,d)=>s+(v===null?0:Math.abs(v-p[d])),0)/Math.max(1,counts.filter(Boolean).length);let evidence=extra.reduce((s,q)=>{const dist=p.reduce((a,v,d)=>a+Math.abs(v-profiles5[q.h][d]),0)/1200;const w=i===q.h?1:Math.max(-.5,.45-2*dist);return s+w*q.sign*(val54[q.a]/50-1)},0)/Math.max(1,extra.length);return {i,base,evidence,score:Math.max(0,Math.min(100,base+20*evidence))}}).sort((a,b)=>b.score-a.score||a.i-b.i);return {values,counts,ranks,n:counts.reduce((a,b)=>a+b,0),extra:extra.length};};
 function follow54(r){let picks=[];const missing=r.counts.map((v,d)=>v?null:d).filter(v=>v!==null);const add=(d)=>{const q=prompts5[d].find(q=>!items5.some(x=>x.q===q)&&!picks.some(x=>x.q===q));if(q)picks.push({d,q,a:''})};missing.slice(0,8).forEach(add);if(!picks.length){const top=r.ranks.slice(0,8);const used=new Set(items5.filter(q=>q.id!==undefined).map(q=>Math.floor(q.id/4)));const candidates=bank51.filter(q=>top.some(x=>x.i===q.h)&&!used.has(Math.floor(q.id/4)));for(let j=0;j<8;j++){const sign=j%2? -1:1;const q=candidates.filter(q=>q.sign===sign&&!used.has(Math.floor(q.id/4))).sort((a,b)=>{const spread=q=>top.reduce((s,x)=>s+(x.i===q.h?1:0),0);return spread(b)-spread(a)||a.id-b.id})[0];if(q){picks.push({...q,a:''});used.add(Math.floor(q.id/4));}}}if(!picks.length){alert('目前沒有未使用的補問題目。');return;}cursor54=items5.length;items5.push(...picks);invalidate54();renderQuestions54();persist54();}
 function assess54(){const r=score5(items5),enough=r.counts.every(Boolean)&&r.n>=Math.ceil(+$('mode44').value/2),gap=r.ranks[0].score-r.ranks[1].score;selected54=null;castPickedHex56=null;result5=enough?{...r,key:context5(),ambiguous:gap<4}:null;const msg=!enough?'線索不足，請補足生活指標':gap<4?'候選卦接近，請比較或補問':'較接近 '+N[r.ranks[0].i]+' 卦';$('cresult').innerHTML=`<section style="grid-column:1/-1"><h2>${msg}</h2><p>有效基本回答 ${r.n}；專屬回答 ${r.extra}。分數不是機率。</p><details><summary>12項生活指標</summary>${r.values.map((v,i)=>`<p>${axes5[i]}：${v===null?'缺少資料':Math.round(v)}</p>`).join('')}</details>${enough?`<h3>候選卦比較</h3>${r.ranks.slice(0,8).map(x=>`<p>${N[x.i]} ${x.score.toFixed(2)} 分 ${escHtml(I[x.i][0])} <button type="button" class="sub" data-pick54="${x.i}">採用此方向</button></p>`).join('')}<details><summary>全部64卦</summary>${r.ranks.map(x=>`<p>${N[x.i]} ${x.score.toFixed(2)}（基礎 ${x.base.toFixed(1)}）</p>`).join('')}</details>`:''}<button type="button" class="sub" id="follow54">${enough?'再比較：智慧追問（最多8題）':'補足缺少指標（最多8題）'}</button><p>可以停止追問；相近分數不必強制定卦。</p></section>`;$('follow54').onclick=()=>follow54(r);$('cstale').style.display='none';SUMMARIES.test=saved42.test=enough?msg+'\n'+r.ranks.slice(0,3).map(x=>N[x.i]+' '+x.score.toFixed(2)).join('、'):'';showRoute5();render42();persist54();}
 assess5=assess54;$('judge').onclick=assess54;
-$('cresult').onclick=e=>{const b=e.target.closest('[data-pick54]');if(!b||!result5)return;selected54=+b.dataset.pick54;castPickedHex56=null;showRoute5();render42();persist54();b.textContent='✓ 已採用此方向';};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-adopt-cast]');if(!b)return;castPickedHex56=+b.dataset.adoptCast;selected54=null;showRoute5();render42();persist54();switchTab('plan');document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});});
+$('cresult').onclick=e=>{const b=e.target.closest('[data-pick54]');if(!b||!result5)return;selected54=+b.dataset.pick54;castPickedHex56=null;showRoute5();render42();persist54();b.textContent='✓ 已採用此方向';showToast58('✓ 已採用「'+N[selected54]+'卦」作為改善方向');};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-adopt-cast]');if(!b)return;castPickedHex56=+b.dataset.adoptCast;selected54=null;showRoute5();render42();persist54();switchTab('plan');document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});showToast58('✨ 已帶入「'+N[castPickedHex56]+'卦」並生成專屬行動計畫');});
 function chosen54(){if(selected54!==null)return selected54;if(castPickedHex56!==null)return castPickedHex56;return result5?(result5.ambiguous?null:result5.ranks[0].i):null;}
-showRoute5=function(){SUMMARIES.route=saved42.route='';const h=chosen54(),k=+$('carea').value,t=+$('type3').value;if(h===null&&!result5){route5.innerHTML='<p>尚未完成「1. 起卦問事」帶入或「2. 現況定卦」評估，可先使用下方九型固定路線與知識庫探索。</p>';return;}const low=result5?result5.values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v).slice(0,2):[];const sourceTag=selected54!==null?'依你手動選定的候選卦':castPickedHex56!==null?'依「1. 起卦問事」帶入的卦象':'依「2. 現況定卦」評估最高相似卦';route5.innerHTML=`<h2>動態現況建議（${sourceTag}）</h2>${low.length?`<p>可優先探索生活指標：${low.map(x=>axes5[x.i]).join('、')}。</p>`:''}${h===null?'<p>候選卦接近，尚未選定方向。以下為共同建議：記錄事實、尋求支持、採取安全小步驟。</p>':detail53(k,h,t)+`<details><summary>人格成長分析</summary>${detail52(h,t)}</details>`}`;SUMMARIES.route=saved42.route=route5.innerText;};
+showRoute5=function(){SUMMARIES.route=saved42.route='';const h=chosen54(),k=+$('carea').value,t=+$('type3').value;if(h===null&&!result5){route5.innerHTML='<p>尚未完成「1. 起卦問事」帶入或「2. 現況定卦」評估，可先使用下方九型固定路線與知識庫探索。</p>';return;}const low=result5?result5.values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v).slice(0,2):[];const sourceTag=selected54!==null?'依你手動選定的候選卦':castPickedHex56!==null?'依「1. 起卦問事」帶入的卦象':'依「2. 現況定卦」評估最高相似卦';route5.innerHTML=`<h2>動態現況建議（${sourceTag}）</h2>${low.length?`<p>可優先探索生活指標：${low.map(x=>axes5[x.i]).join('、')}。</p>`:''}${h===null?'<p>候選卦接近，尚未選定方向。以下為共同建議：記錄事實、尋求支持、採取安全小步驟。</p>':detail53(k,h,t)+`<details><summary>人格成長分析</summary>${detail52(h,t)}</details>`}`;SUMMARIES.route=saved42.route=h===null?`【動態現況建議】${sourceTag}：候選卦接近，建議先記錄事實、尋求支持、採取安全小步驟。`:`【動態現況建議】${sourceTag}：${N[h]}卦（${I[h][0]}）\n- 具體改善（${AREAS[k]}）：${knowledge53[k*64+h].action}\n- 行為盲點提醒：${knowledge52[h*9+t].blind}\n- 人格成長練習：${knowledge52[h*9+t].action}`;};
 for(const id of ['use52','use53']){const old=$(id).onclick;$(id).onclick=()=>{const h=chosen54();if(h===null){alert('請先完成評估並確認候選方向。');return;}if(id==='use52'){$('h52').value=h;$('t52').value=$('type3').value;view52()}else{$('h53').value=h;$('a53').value=$('carea').value;$('t53').value=$('type3').value;view53()}}}
 // Preserve plan progress by topic and duration, independent of assessment refresh.
 reset42=function(){saved42.cast='';context42=key42();};
@@ -943,8 +976,8 @@ render42=function(){ensure42();const k=+$('area').value;$('progress42').textCont
 $('days42').onchange=e=>{const i=e.target.dataset.day54;if(i===undefined)return;const key=$('area').value+'|'+period5.value;(plans54[key]??={})[i]=e.target.checked;persist54()};period5.onchange=()=>{render42();persist54()};$('note42').oninput=persist54;
 const oldReset54=reset5;reset5=function(){const prior=items5.slice();oldReset54();for(const q of items5){const match=prior.find(x=>x.q===q.q);if(match)q.a=match.a;}cursor54=0;renderQuestions54();invalidate54();persist54();};$('clearC').onclick=()=>{if(confirm('清除目前回答？')){items5=[];reset5();}};
 const backup54=document.createElement('section');backup54.innerHTML='<h3>本機備份與還原</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button type="button" class="sub" id="backup54">匯出目前進度 JSON</button><button type="button" class="danger-sub" id="fullReset57">🔄 開啟全新探索（重置目前狀態）</button></div><label style="display:block;font-size:14px">還原進度 JSON<input id="restore54" type="file" accept="application/json,.json"></label>';$('panel-plan').append(backup54);
-function restore54(s){if(s.version!==54||!Array.isArray(s.items)||![16,32,64,128].includes(+s.mode)||!(+s.type>=0&&+s.type<9)||!(+s.area>=0&&+s.area<48))throw Error('格式不符');restoring54=true;try{syncType(String(s.type));syncArea(String(s.area));$('mode44').value=s.mode;items5=[];oldReset54();for(const q of s.items){const target=items5.find(x=>x.q===q.q);if(target)target.a=labels54.some(x=>x[0]===q.a)?q.a:'';else if(Number.isInteger(q.id)&&bank51[q.id])items5.push({...bank51[q.id],a:labels54.some(x=>x[0]===q.a)?q.a:''});else if(Number.isInteger(q.d)&&prompts5[q.d]?.includes(q.q))items5.push({d:q.d,q:q.q,a:labels54.some(x=>x[0]===q.a)?q.a:''});}plans54=s.plans&&typeof s.plans==='object'?s.plans:{};$('note42').value=String(s.note||'');period5.value=['7','30','90'].includes(s.period)?s.period:'7';last5=context5();invalidate54();if(Number.isInteger(s.castPickedHex56)&&s.castPickedHex56>=0&&s.castPickedHex56<64)castPickedHex56=s.castPickedHex56;renderQuestions54();const rCheck=score5(items5);if(rCheck.counts.every(Boolean)&&rCheck.n>=Math.ceil(+$('mode44').value/2)){assess54();if(Number.isInteger(s.selected54)&&s.selected54>=0&&s.selected54<64){selected54=s.selected54;showRoute5();render42();}}else{showRoute5();render42();}}finally{restoring54=false;}persist54();}
-$('backup54').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(snapshot54())],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='yi57-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};$('restore54').onchange=async e=>{try{restore54(JSON.parse(await e.target.files[0].text()));alert('已成功還原進度並自動更新評估結果！')}catch{alert('備份格式錯誤或無法讀取。')}};
+function restore54(s){if(s.version!==54||!Array.isArray(s.items)||![16,32,64,128].includes(+s.mode)||!(+s.type>=0&&+s.type<9)||!(+s.area>=0&&+s.area<48))throw Error('格式不符');restoring54=true;try{syncType(String(s.type));syncArea(String(s.area));$('mode44').value=s.mode;items5=[];oldReset54();for(const q of s.items){const target=items5.find(x=>x.q===q.q);if(target)target.a=labels54.some(x=>x[0]===q.a)?q.a:'';else if(Number.isInteger(q.id)&&bank51[q.id])items5.push({...bank51[q.id],a:labels54.some(x=>x[0]===q.a)?q.a:''});else if(Number.isInteger(q.d)&&prompts5[q.d]?.includes(q.q))items5.push({d:q.d,q:q.q,a:labels54.some(x=>x[0]===q.a)?q.a:''});}plans54=s.plans&&typeof s.plans==='object'?s.plans:{};$('note42').value=String(s.note||'');period5.value=['7','30','90'].includes(s.period)?s.period:'7';last5=context5();invalidate54();if(Number.isInteger(s.castPickedHex56)&&s.castPickedHex56>=0&&s.castPickedHex56<64)castPickedHex56=s.castPickedHex56;if(Number.isInteger(s.cursor54))cursor54=s.cursor54;if(typeof s.single54==='boolean')single54=s.single54;renderQuestions54();const rCheck=score5(items5);if(rCheck.counts.every(Boolean)&&rCheck.n>=Math.ceil(+$('mode44').value/2)){assess54();if(Number.isInteger(s.selected54)&&s.selected54>=0&&s.selected54<64){selected54=s.selected54;showRoute5();render42();}}else{showRoute5();render42();}}finally{restoring54=false;}persist54();}
+$('backup54').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(snapshot54())],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='yi58-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);showToast58('✓ 已匯出 v5.8 進度備份檔');};$('restore54').onchange=async e=>{try{restore54(JSON.parse(await e.target.files[0].text()));alert('已成功還原進度並自動更新評估結果！')}catch{alert('備份格式錯誤或無法讀取。')}};
 $('fullReset57').onclick=()=>{if(!confirm('確定要開啟全新探索嗎？這將清除當前的起卦結果、問卷作答、當次行動勾選與筆記（本機歷史評估紀錄會保留）。'))return;castPickedHex56=null;selected54=null;result5=null;plans54={};saved42={cast:'',test:'',route:''};SUMMARIES.cast=SUMMARIES.test=SUMMARIES.route='';$('note42').value='';$('clearQ').click();$('coins4').innerHTML='';items5=[];oldReset54();cursor54=0;renderQuestions54();$('cresult').innerHTML='';$('cstale').style.display='none';showRoute5();render42();persist54();switchTab('cast');};
 for(const lib of [lib52,lib53]){const d=document.createElement('details'),s=document.createElement('summary');s.textContent=lib.querySelector('h2').textContent;lib.before(d);d.append(s,lib);}
 try{const s=localStorage.getItem(storage54);if(s){restore54(JSON.parse(s));}}catch{}renderQuestions54();showRoute5();render42();
