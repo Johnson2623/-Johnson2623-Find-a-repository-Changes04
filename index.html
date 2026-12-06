@@ -145,7 +145,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 </div>
 <nav class="tabs" role="tablist" aria-label="功能分頁">
  <button type="button" role="tab" data-tab="cast" aria-selected="true" aria-controls="panel-cast">1. 起卦問事</button>
- <button type="button" role="tab" data-tab="test" aria-selected="false" aria-controls="panel-test">2. 現況定卦</button>
+ <button type="button" role="tab" data-tab="test" aria-selected="false" aria-controls="panel-test">2. 依現況定卦</button>
  <button type="button" role="tab" data-tab="route" aria-selected="false" aria-controls="panel-route">3. 改善方向</button>
  <button type="button" role="tab" data-tab="plan" aria-selected="false" aria-controls="panel-plan">4. 行動計畫</button>
 </nav><p id="progress42" aria-live="polite"></p>
@@ -176,7 +176,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 
 <div id="panel-route" class="panel" role="tabpanel" hidden>
  <h2>改善現況的建議/方向</h2>
- <p>上方三卡看「起點卦象、照平常做法的卦象、改變做法的卦象」的對照與變動幅度；下方詳解看「爻變拆解與可做的小練習」。這是自我反思類比，未經驗證，不宜用來評斷他人。</p>
+ <p>上方三卡看「起點卦象、依現況的卦象、盲點解藥」的對照與變動幅度；下方詳解看「爻變拆解與可做的小練習」。這是自我反思類比，未經驗證，不宜用來評斷他人。</p>
  <div class="pick">
   <label>個性類型<select id="type"></select></label>
   <label>主題<select id="area"></select></label>
@@ -396,7 +396,7 @@ function card(label,bits,vals,subtitle,shiftNote,kind){
  return h+wuxing(bits)+"</section>";
 }
 
-// 每型依序：生命、生活、職場、婚姻；[起點卦象, 照平常做法的卦象, 精簡慣性句, 改變做法的卦象, 精簡成長句]
+// 每型依序：生命、生活、職場、婚姻；[起點卦象, 依現況的卦象, 精簡慣性句, 盲點解藥, 精簡成長句]
 const TYPES="重視對錯 樂於助人 追求成果 重視感受 喜歡思考 重視安全 喜歡新鮮事 勇於做主 重視和氣".split(" ");
 const R=`蠱,艮,改到僵住、停在原地,升,接受微幅進步、穩步前行;節,坎,規矩越緊、壓力越重,兌,留出純粹快樂的空檔;蠱,巽,反覆修稿卻難拍板,鼎,立新規則並放心授權;節,屯,憋久爆發、場面失控,中孚,先遞善意再談期待
 坤,剝,給到掏空、能量流失,復,找回自己真正想做的事;咸,大過,有求必應、負荷超載,遯,適時婉拒、守住界線;坤,謙,默默扛事、功勞不提,師,講清分工與成果歸屬;咸,蹇,付出沒回報、心生委屈,革,直接說出真實需要
@@ -429,9 +429,9 @@ const V="順動險悅止明入健".split(""), POS=["初","二","三","四","五"
 function matchInRoute(hexShort,t){
  const hits=[];
  R[t].forEach((r,area)=>{
-  if(r[0]===hexShort)hits.push({area,role:"起點卦象",cls:"k-now",desc:`此卦為你【${AREAS[area]}】路線的起點卦象；留意自動滑向照平常做法的卦象「${r[1]}（${r[2]}）」，可刻意練習改變做法的卦象「${r[3]}（${r[4]}）」`,actHex:r[3]});
-  if(r[1]===hexShort)hits.push({area,role:"照平常做法的卦象",cls:"k-habit",desc:`此卦正是你【${AREAS[area]}】路線容易滑入的照平常做法的卦象（${r[2]}）；建議轉向改變做法的卦象「${r[3]}（${r[4]}）」`,actHex:r[3]});
-  if(r[3]===hexShort)hits.push({area,role:"改變做法的卦象",cls:"k-adj",desc:`此卦正是你【${AREAS[area]}】路線的改變做法的卦象（${r[4]}），值得順勢落實`,actHex:r[3]});
+  if(r[0]===hexShort)hits.push({area,role:"起點卦象",cls:"k-now",desc:`此卦為你【${AREAS[area]}】路線的起點卦象；留意自動滑向依現況的卦象「${r[1]}（${r[2]}）」，可刻意練習盲點解藥「${r[3]}（${r[4]}）」`,actHex:r[3]});
+  if(r[1]===hexShort)hits.push({area,role:"依現況的卦象",cls:"k-habit",desc:`此卦正是你【${AREAS[area]}】路線容易滑入的依現況的卦象（${r[2]}）；建議轉向盲點解藥「${r[3]}（${r[4]}）」`,actHex:r[3]});
+  if(r[3]===hexShort)hits.push({area,role:"盲點解藥",cls:"k-adj",desc:`此卦正是你【${AREAS[area]}】路線的盲點解藥（${r[4]}），值得順勢落實`,actHex:r[3]});
  });
  return hits;
 }
@@ -561,19 +561,19 @@ function detail(){
  const chH=changeList(a,bh), chG=changeList(a,bg);
  const weekAct=(WEEK[g]&&WEEK[g][k])?WEEK[g][k]:gt;
  $("detail").innerHTML=`<h2>路線拆解與練習・${t+1} 型 ${TYPES[t]}（${area}）</h2>
- <p>${CENTERS[t][0]}・${p[0]}。路線分兩條：<b class="k-habit">照平常做法的卦象</b>是順著原有習氣自動滑行的狀態；<b class="k-adj">改變做法的卦象</b>是察覺卡點後，刻意多跨出一步所進入的狀態。</p>
+ <p>${CENTERS[t][0]}・${p[0]}。路線分兩條：<b class="k-habit">依現況的卦象</b>是順著原有習氣自動滑行的狀態；<b class="k-adj">盲點解藥</b>是察覺卡點後，刻意多跨出一步所進入的狀態。</p>
  <div class="d-card k-now">
   <h3>一、起點卦象：${st}（${x[0]}）</h3>
   <p>${x[k+1]}</p>
  </div>
  <div class="d-card k-habit">
-  <h3>二、照平常做法的卦象：${st} → ${h}（${ht}）</h3>
+  <h3>二、依現況的卦象：${st} → ${h}（${ht}）</h3>
   <p><b>${shiftSummary(a,bh)}</b></p>
   <p class="d-sub">${trigramChange(a,bh)}。</p>
   <details class="yaod"><summary>展開逐爻變化（共 ${chH.length} 爻）</summary><ul>${chH.join("")}</ul></details>
  </div>
  <div class="d-card k-adj">
-  <h3>三、改變做法的卦象：${st} → ${g}（${gt}）</h3>
+  <h3>三、盲點解藥：${st} → ${g}（${gt}）</h3>
   <p><b>${shiftSummary(a,bg)}</b></p>
   <p class="d-sub">${trigramChange(a,bg)}。</p>
   <details class="yaod"><summary>展開逐爻變化（共 ${chG.length} 爻）</summary><ul>${chG.join("")}</ul></details>
@@ -595,8 +595,8 @@ function detail(){
  SUMMARIES.route=[
   `【改善現況的方向】${t+1} 型 ${TYPES[t]}・${area}`,
   `起點卦象：${st}（${x[0]}）— ${x[k+1]}`,
-  `照平常做法的卦象：${st} → ${h}（${ht}）｜${shiftSummary(a,bh)}`,
-  `改變做法的卦象：${st} → ${g}（${gt}）｜${shiftSummary(a,bg)}`,
+  `依現況的卦象：${st} → ${h}（${ht}）｜${shiftSummary(a,bh)}`,
+  `盲點解藥：${st} → ${g}（${gt}）｜${shiftSummary(a,bg)}`,
   `本週具體練習（${g}卦）：${weekAct}`
  ].join("\n");
 }
@@ -607,7 +607,7 @@ function route(){
   const b=bitsOf(name), v=[0,1,2,3,4,5].map(i=>(a^b)>>i&1?"x":0), cnt=countDiff(b);
   return card(label,b,v,text,`相較起點，共變 ${cnt} 爻（${cnt>=4?"結構翻轉較大":cnt>=2?"內外明顯調整":"局部微調"}）`,label.startsWith("照平常")?"habit":"adj");
  };
- $("route").innerHTML=card("起點卦象",a,null,"目前的出發點與基礎狀態","起點基準卦","now")+to("照平常做法的卦象",h,ht)+to("改變做法的卦象",g,gt);
+ $("route").innerHTML=card("起點卦象",a,null,"目前的出發點與基礎狀態","起點基準卦","now")+to("依現況的卦象",h,ht)+to("盲點解藥",g,gt);
 }
 
 const everydayTypes=["太要求自己","太在意別人的需要","太在意成果","太在意感受","想太久才行動","擔心太多","急著找新選擇","太想自己做主","怕起衝突"]; const TQ=TYPES.map((type,t)=>TOPICS.map(([n,a,b,c])=>[`關於${n}，我會不會${everydayTypes[t]}？`,`這件事讓我最在意什麼？`,`我有沒有聽聽別人的想法？`,`我可以找誰幫忙？`,`我可以怎麼${b}？`,`今天我能先做什麼？`]));
