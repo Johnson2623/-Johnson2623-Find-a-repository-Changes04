@@ -576,6 +576,9 @@ function detail(){
   <h3>三、解套／新局卦象：${st} → ${g}（${gt}）</h3>
   <p><b>${shiftSummary(a,bg)}</b></p>
   <p class="d-sub">${trigramChange(a,bg)}。</p>
+  <p><b>解套核心義理（${g}卦）：</b>${escHtml(I[KW[bg&7][bg>>3]-1][0])}象徵以新的切入點承接轉變。相較於「${h}」容易在「${ht}」上停留或反覆權衡，「${g}」提醒你把標準與做法立清楚之後，就能往「${gt}」推進，不必無限期打磨。</p>
+  <p><b>在「${escHtml(area)}」的具體對照：</b>${escHtml(TOPICS[k][1])}，${escHtml(TOPICS[k][2])}；面對「${escHtml(area)}」卡關時，可先釐清可掌握條件與可行界線，讓事情有清楚的依歸可走。</p>
+  <p><b>九型視角提醒（${t+1} 型 ${escHtml(TYPES[t])}）：</b>${escHtml(p[0])}。解套的關鍵不是硬逼自己做到毫無破綻，而是把高標準轉成「清楚可行的做法與界線」，並把可交辦或可分擔的環節適度放手。</p>
   <details class="yaod"><summary>展開逐爻變化（共 ${chG.length} 爻）</summary><ul>${chG.join("")}</ul></details>
  </div>
  <div class="d-card k-adj">
