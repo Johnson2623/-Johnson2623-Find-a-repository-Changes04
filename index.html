@@ -494,9 +494,7 @@ function cast(){
   (asked?`<section style="grid-column:1/-1"><p>你的問題・${qLabel}</p><h2>${escHtml(asked.q)}</h2></section>`:"")
   +card("本卦",a,v).replace("</section>",explain(a,"本卦：看目前的處境。")+"</section>")
   +(x?card('之卦<span class="term-note">象徵性轉變方向</span>',a^x).replace("</section>",explain(a^x,"之卦（象徵性轉變方向）：看變爻之後象徵性轉變方向。")+"</section>"):`<section class="k-now"><p class="k-now">無變爻・守本卦</p><h2 class="k-now">無變爻（不代表現實穩定）</h2><p>目前沒有變爻，重點先看本卦的當下狀態與應對。</p></section>`)
-  +link.html.replace('</div>
- </section>',` <button type="button" class="jump-btn" data-adopt-cast="${hIdxA}">✨ 以本次本卦【${N[hIdxA]}卦】生成專屬改善與行動計畫</button>${hIdxB!==null?` <button type="button" class="jump-btn" data-adopt-cast="${hIdxB}">或改用之卦【${N[hIdxB]}卦】帶入</button>`:""}</div>
- </section>`)
+  +link.html.replace('</div>\n </section>',` <button type="button" class="jump-btn" data-adopt-cast="${hIdxA}">✨ 以本次本卦【${N[hIdxA]}卦】生成專屬改善與行動計畫</button>${hIdxB!==null?` <button type="button" class="jump-btn" data-adopt-cast="${hIdxB}">或改用之卦【${N[hIdxB]}卦】帶入</button>`:""}</div>\n </section>`)
   +`<details style="grid-column:1/-1;margin-top:4px"><summary style="cursor:pointer;font-weight:700;color:var(--mute);padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px">展開延伸參考卦象（互卦・錯卦・綜卦）</summary><div class="out" style="margin-top:10px">${card("互卦",((a>>1)&7)|(((a>>2)&7)<<3))+card("錯卦",a^63)+card("綜卦",Array.from({length:6},(_,i)=>((a>>i)&1)<<(5-i)).reduce((u,v)=>u|v,0))}</div></details>`;
 
  const focus=k>=0?k:+$("area").value, inner=$("inner").value==="auto"?(focus>=24?RECOMMEND[focus-24]:focus):+$("inner").value;
