@@ -175,7 +175,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 </div>
 
 <div id="panel-route" class="panel" role="tabpanel" hidden>
- <h2>改善現況的方向</h2>
+ <h2>改善現況的建議/方向</h2>
  <p>上方三卡看「起點卦象、照平常做法的卦象、改變做法的卦象」的對照與變動幅度；下方詳解看「爻變拆解與可做的小練習」。這是自我反思類比，未經驗證，不宜用來評斷他人。</p>
  <div class="pick">
   <label>個性類型<select id="type"></select></label>
@@ -969,7 +969,7 @@ $('cresult').onclick=e=>{const b=e.target.closest('[data-pick54]');if(!b||!resul
 document.addEventListener('click',e=>{const b=e.target.closest('[data-adopt-cast]');if(!b)return;castPickedHex56=+b.dataset.adoptCast;selected54=null;showRoute5();render42();persist54();switchTab('plan');document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});showToast58('✨ 已帶入「'+N[castPickedHex56]+'卦」並生成專屬行動計畫');});
 function chosen54(){if(selected54!==null)return selected54;if(castPickedHex56!==null)return castPickedHex56;return result5?(result5.ambiguous?null:result5.ranks[0].i):null;}
 showRoute5=function(){SUMMARIES.route=saved42.route='';const h=chosen54(),k=+$('carea').value,t=+$('type3').value;if(h===null&&!result5){route5.innerHTML='<p>尚未完成「1. 起卦問事」帶入或「2. 現況定卦」評估，可先使用下方九型固定路線與知識庫探索。</p>';return;}const low=result5?result5.values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v).slice(0,2):[];const pickDetailTag=(typeof selectedPickLabel592==='string'&&selectedPickLabel592)?selectedPickLabel592:(selected54!==null?`${N[selected54]}卦 ${I[selected54][0]}`:'');
-const sourceTag=selected54!==null?`依你手動選定的${pickDetailTag}`:castPickedHex56!==null?'依「1. 起卦問事」帶入的卦象':'依「2. 現況定卦」評估最高相似卦';route5.innerHTML=`<h2>動態現況建議（${sourceTag}）</h2>${low.length?`<p>可優先探索特質/能力指標：${low.map(x=>axes5[x.i]).join('、')}。</p>`:''}${h===null?'<p>候選卦接近，尚未選定方向。以下為共同建議：記錄事實、尋求支持、採取安全小步驟。</p>':detail53(k,h,t)+`<details><summary>人格成長分析</summary>${detail52(h,t)}</details>`}`;SUMMARIES.route=saved42.route=h===null?`【動態現況建議】${sourceTag}：候選卦接近，建議先記錄事實、尋求支持、採取安全小步驟。`:`【動態現況建議】${sourceTag}：${N[h]}卦（${I[h][0]}）\n- 具體改善（${AREAS[k]}）：${knowledge53[k*64+h].action}\n- 行為盲點提醒：${knowledge52[h*9+t].blind}\n- 人格成長練習：${knowledge52[h*9+t].action}`;};
+const sourceTag=selected54!==null?`依你選定的${pickDetailTag}建議/方向`:castPickedHex56!==null?'依「1. 起卦問事」帶入的卦象建議/方向':'依「2. 現況定卦」評估最高相似卦建議/方向';route5.innerHTML=`<h2>${sourceTag}</h2>${low.length?`<p>可優先探索特質/能力指標：${low.map(x=>axes5[x.i]).join('、')}。</p>`:''}${h===null?'<p>候選卦接近，尚未選定方向。以下為共同建議：記錄事實、尋求支持、採取安全小步驟。</p>':detail53(k,h,t)+`<details><summary>人格成長分析</summary>${detail52(h,t)}</details>`}`;SUMMARIES.route=saved42.route=h===null?`【動態現況建議】${sourceTag}：候選卦接近，建議先記錄事實、尋求支持、採取安全小步驟。`:`【動態現況建議】${sourceTag}：${N[h]}卦（${I[h][0]}）\n- 具體改善（${AREAS[k]}）：${knowledge53[k*64+h].action}\n- 行為盲點提醒：${knowledge52[h*9+t].blind}\n- 人格成長練習：${knowledge52[h*9+t].action}`;};
 for(const id of ['use52','use53']){const old=$(id).onclick;$(id).onclick=()=>{const h=chosen54();if(h===null){alert('請先完成評估並確認候選方向。');return;}if(id==='use52'){$('h52').value=h;$('t52').value=$('type3').value;view52()}else{$('h53').value=h;$('a53').value=$('carea').value;$('t53').value=$('type3').value;view53()}}}
 // Preserve plan progress by topic and duration, independent of assessment refresh.
 reset42=function(){saved42.cast='';context42=key42();};
