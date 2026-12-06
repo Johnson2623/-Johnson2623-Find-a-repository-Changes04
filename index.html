@@ -10,7 +10,7 @@
 .cascade58{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 @media (max-width:480px){.cascade58{grid-template-columns:1fr}}#days42 label{display:block;margin:10px 0}#panel-test h2{color:#7547a5}#panel-route h2{color:#a45b16}#panel-plan h2{color:#23744b}
 </style>
-<title>易經 × 九型人格智慧人生起卦工作室 v5.8 — 48大人生主題與六十四卦3,072組生活情境深度分析版</title>
+<title>易經 × 九型人格智慧人生起卦工作室 v5.9 — 48大人生主題與六十四卦3,072組生活情境深度分析版</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -128,7 +128,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 
 <main>
 <div class="top-head">
- <h1>易經 × 九型人格智慧人生起卦工作室 v5.8</h1>
+ <h1>易經 × 九型人格智慧人生起卦工作室 v5.9</h1>
  <div class="head-btns">
   <button type="button" class="theme-btn" id="legendBtn" aria-expanded="false" aria-controls="legendBar">🎨 色碼</button>
   <button type="button" class="theme-btn" id="themeBtn" aria-label="切換淺色或深色主題">☀️ 淺色</button>
@@ -192,7 +192,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
   <label>個性類型<select id="type3"></select></label>
   <label>主題<select id="carea"></select></label>
  </div>
- <label>想回答多少問題？<select id="mode44"><option value="16" selected>核心問題(16題)</option><option value="32">快速了解（32題）</option><option value="64">一般了解（64題）</option><option value="128">深入了解（128題）</option></select></label><div class="bar">
+ <label>想回答多少問題？<select id="mode44"><option value="16" selected>核心問題(16題)</option><option value="32">快速了解（32題）</option><option value="64">一般了解（64題）</option><option value="128">深入了解（128題）</option></select></label><label style="display:block;margin-top:10px">比對卦象範圍（方法一：起卦連動縮限）<select id="scope59"><option value="all" selected>全部 64 卦（完整生活情境比對）</option><option value="cast">僅比對前次起卦相關卦（本／之／互／錯／綜卦）</option></select></label><p id="scopeHint59" style="font-size:13.5px;color:var(--mute);margin:6px 0 8px"></p><div class="bar">
   <div class="bar-info"><span id="ccount">已勾選 0 項（依實際經驗勾選，不必湊數）</span><span class="core-hint">5 級符合度計分；不確定及不適用不計分</span></div>
   <div class="bar-acts">
    <label class="core-toggle"><input type="checkbox" id="onlyCore"> 只看未回答題</label>
@@ -981,6 +981,126 @@ $('backup54').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(
 $('fullReset57').onclick=()=>{if(!confirm('確定要開啟全新探索嗎？這將清除當前的起卦結果、問卷作答、當次行動勾選與筆記（本機歷史評估紀錄會保留）。'))return;castPickedHex56=null;selected54=null;result5=null;plans54={};saved42={cast:'',test:'',route:''};SUMMARIES.cast=SUMMARIES.test=SUMMARIES.route='';$('note42').value='';$('clearQ').click();$('coins4').innerHTML='';items5=[];oldReset54();cursor54=0;renderQuestions54();$('cresult').innerHTML='';$('cstale').style.display='none';showRoute5();render42();persist54();switchTab('cast');};
 for(const lib of [lib52,lib53]){const d=document.createElement('details'),s=document.createElement('summary');s.textContent=lib.querySelector('h2').textContent;lib.before(d);d.append(s,lib);}
 try{const s=localStorage.getItem(storage54);if(s){restore54(JSON.parse(s));}}catch{}renderQuestions54();showRoute5();render42();
+
+
+// v5.9 方法一：起卦連動縮限（僅比對前次起卦產生的本／之／互／錯／綜卦）
+let scope59Mode = 'all';
+function getCastPool59(){
+ if(!lastCast58)return [];
+ const {a, x} = lastCast58;
+ const hu = ((a>>1)&7)|(((a>>2)&7)<<3);
+ const cuo = a^63;
+ const zong = Array.from({length:6},(_,i)=>((a>>i)&1)<<(5-i)).reduce((u,v)=>u|v,0);
+ const rawBits = [a, ...(x?[a^x]:[]), hu, cuo, zong];
+ const seen = new Set(), out = [];
+ for(const b of rawBits){
+  const idx = hexFullName(b).n - 1;
+  if(idx>=0 && idx<64 && !seen.has(idx)){
+   seen.add(idx);
+   const role = out.length===0?'本卦':(x && b===(a^x))?'之卦':b===hu?'互卦':b===cuo?'錯卦':'綜卦';
+   out.push({idx, name:N[idx], role});
+  }
+ }
+ return out;
+}
+function updateScopeHint59(){
+ const hint = $('scopeHint59');
+ if(!hint)return;
+ const pool = getCastPool59();
+ if(scope59Mode==='cast'){
+  if(!pool.length){
+   hint.innerHTML = '<span class="k-warn">尚未偵測到前次起卦紀錄</span>：請先至「1. 起卦問事」起卦，或切換回「全部 64 卦」。';
+  }else{
+   hint.innerHTML = '已啟動<strong>起卦連動縮限</strong>（共 ' + pool.length + ' 卦）：' + pool.map(p=>`${p.role}・${escHtml(p.name)}卦`).join('、') + '。系統將聚焦在這幾個卦象中比對最貼近你近況的狀態。';
+  }
+ }else{
+  hint.textContent = pool.length
+   ? `目前比對全部 64 卦；若想聚焦在剛才起卦抽出的 ${pool.length} 個相關卦象（${pool.map(p=>p.name).join('、')}），可切換上方「僅比對前次起卦相關卦」。`
+   : '目前比對全部 64 卦；若先在「1. 起卦問事」起卦，可切換「僅比對前次起卦相關卦」縮限比對範圍。';
+ }
+}
+const origScore5_59 = score5;
+score5 = function(items){
+ const res = origScore5_59(items);
+ const pool = getCastPool59();
+ if(scope59Mode === 'cast' && pool.length > 0){
+  const allowed = new Set(pool.map(p=>p.idx));
+  const roleMap = Object.fromEntries(pool.map(p=>[p.idx, p.role]));
+  const filtered = res.ranks.filter(x=>allowed.has(x.i)).map(x=>({...x, castRole:roleMap[x.i]}));
+  filtered.sort((a,b)=>b.score-a.score||a.i-b.i);
+  return {...res, ranks:filtered, scopedCast:true, castPool:pool};
+ }
+ return {...res, scopedCast:false, castPool:pool};
+};
+const origAssess54_59 = assess54;
+assess54 = function(){
+ origAssess54_59();
+ const r = score5(items5);
+ const enough = r.counts.every(Boolean) && r.n >= Math.ceil(+$('mode44').value/2);
+ if(r.scopedCast && r.ranks.length > 0){
+  const gap = r.ranks.length > 1 ? (r.ranks[0].score - r.ranks[1].score) : 100;
+  selected54 = null;
+  castPickedHex56 = null;
+  result5 = enough ? {...r, key:context5(), ambiguous:gap<4} : null;
+  const top = r.ranks[0];
+  const msg = !enough ? '線索不足，請補足特質/能力指標'
+   : gap < 4 ? '起卦候選卦分數接近，請比較或點選採用'
+   : `較接近 ${N[top.i]} 卦（${top.castRole}・起卦連動縮限）`;
+  const listTitle = `最貼近你近況的起卦相關狀態（共 ${r.ranks.length} 卦，可自行點選採用）`;
+  $('cresult').innerHTML = `<section style="grid-column:1/-1"><h2>${escHtml(msg)}</h2><p>比對範圍：起卦連動縮限（${r.castPool.map(p=>p.role+'・'+p.name+'卦').join('、')}）｜有效基本回答 ${r.n}；專屬回答 ${r.extra}。分數不是機率。</p><details><summary>12項特質/能力指標</summary>${r.values.map((v,i)=>`<p>${axes5[i]}：${v===null?'缺少資料':Math.round(v)}</p>`).join('')}</details>${enough?`<h3>${escHtml(listTitle)}</h3><p style="font-size:14px;color:var(--mute);margin-bottom:8px">僅針對前次起卦產生的相關卦象計算相似度；可依實際感受點擊「採用此方向」作為後續改善與行動計畫的依據。</p>${r.ranks.map(x=>`<p><strong>[${escHtml(x.castRole)}]</strong> ${N[x.i]} ${x.score.toFixed(2)} 分 ${escHtml(I[x.i][0])} <button type="button" class="sub" data-pick54="${x.i}">採用此方向</button></p>`).join('')}`:''}<button type="button" class="sub" id="follow54">${enough?'再比較：智慧追問（最多8題）':'補足缺少指標（最多8題）'}</button><p>可以停止追問；相近分數不必強制定卦。</p></section>`;
+  $('follow54').onclick = ()=>follow54(r);
+  $('cstale').style.display = 'none';
+  SUMMARIES.test = saved42.test = enough ? msg + '\n' + r.ranks.slice(0,3).map(x=>`[${x.castRole}]${N[x.i]} ${x.score.toFixed(2)}`).join('、') : '';
+  showRoute5();
+  render42();
+  persist54();
+ }else if(scope59Mode === 'cast' && (!r.castPool || !r.castPool.length)){
+  $('cresult').innerHTML = `<section style="grid-column:1/-1"><h2>尚未有前次起卦卦象可供縮限</h2><p>請先到「1. 起卦問事」抽卦一次，再回到此處使用「僅比對前次起卦相關卦」，或改選「全部 64 卦」。</p></section>`;
+  SUMMARIES.test = saved42.test = '';
+  showRoute5();
+  render42();
+ }
+};
+$('judge').onclick = assess54;
+$('scope59').onchange = ()=>{
+ scope59Mode = $('scope59').value;
+ updateScopeHint59();
+ invalidate54();
+ persist54();
+ showToast58(scope59Mode==='cast'?'✓ 已切換為「起卦連動縮限」模式':'✓ 已切換為「全部 64 卦」比對模式');
+};
+const origRenderCastFull58_59 = renderCastFull58;
+renderCastFull58 = function(reuse){
+ origRenderCastFull58_59(reuse);
+ updateScopeHint59();
+ if(scope59Mode==='cast')invalidate54();
+};
+$('go').onclick = ()=>{
+ ensure42();
+ renderCastFull58(false);
+ showToast58('✓ 起卦完成！已同步更新九型對照與定卦候選池');
+};
+const origSnapshot54_59 = snapshot54;
+snapshot54 = function(){
+ return {...origSnapshot54_59(), scope59Mode};
+};
+const origRestore54_59 = restore54;
+restore54 = function(s){
+ if(s && (s.scope59Mode==='cast' || s.scope59Mode==='all')){
+  scope59Mode = s.scope59Mode;
+  if($('scope59'))$('scope59').value = scope59Mode;
+ }
+ origRestore54_59(s);
+ updateScopeHint59();
+};
+const origFullReset57_59 = $('fullReset57').onclick;
+$('fullReset57').onclick = ()=>{
+ scope59Mode = 'all';
+ if($('scope59'))$('scope59').value = 'all';
+ origFullReset57_59();
+ updateScopeHint59();
+};
+updateScopeHint59();
 
 </script>
 </html>
