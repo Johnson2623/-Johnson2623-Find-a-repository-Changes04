@@ -1088,7 +1088,7 @@ assess54 = function(){
   const top = r.ranks[0];
   const msg = !enough ? `線索不足（核心 8 題至少需有效作答 ${minReq} 題）`
    : gap < 4 ? '起卦候選卦分數接近，請比較或點選採用'
-   : `較接近 ${N[top.i]} 卦（${top.castRole}・核心 8 題）`;
+   : `較接近 ${N[top.i]} 卦 ${I[top.i][0]}（${top.castRole}・核心 8 題）`;
   const listTitle = `最貼近你近況的起卦相關狀態（共 ${r.ranks.length} 卦，可自行點選採用）`;
   $('cresult').innerHTML = `<section style="grid-column:1/-1"><h2>${escHtml(msg)}</h2><p>比對範圍：起卦連動縮限・核心 8 題（${r.castPool.map(p=>p.role+'・'+p.name+'卦').join('、')}）｜有效基本回答 ${r.n}／${items5.length}；專屬回答 ${r.extra}。分數不是機率。</p><details><summary>12項特質/能力指標</summary>${r.values.map((v,i)=>`<p>${axes5[i]}：${v===null?'缺少資料':Math.round(v)}</p>`).join('')}</details>${enough?`<h3>${escHtml(listTitle)}</h3><p style="font-size:14px;color:var(--mute);margin-bottom:8px">僅針對前次起卦產生的相關卦象計算相似度；可依實際感受點擊「採用此方向」作為後續改善與行動計畫的依據。</p>${r.ranks.map(x=>`<p><strong>[${escHtml(x.castRole)}]</strong> ${N[x.i]} ${x.score.toFixed(2)} 分 <span style="color:var(--accent);font-weight:700">${escHtml(I[x.i][0])}</span> <button type="button" class="sub" data-pick54="${x.i}">採用此卦</button></p>`).join('')}`:''}<button type="button" class="sub" id="follow54">${enough?'再比較：智慧追問（最多8題）':'補足缺少指標（最多8題）'}</button><p>可以停止追問；相近分數不必強制定卦。</p></section>`;
   $('follow54').onclick = ()=>follow54(r);
