@@ -131,7 +131,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
  <h1>易經 × 九型人格智慧人生起卦工作室 v5.8</h1>
  <div class="head-btns">
   <button type="button" class="theme-btn" id="legendBtn" aria-expanded="false" aria-controls="legendBar">🎨 色碼</button>
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="切換淺色或深色主題">🌓 自動</button>
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="切換淺色或深色主題">☀️ 淺色</button>
  </div>
 </div>
 <div class="legend" id="legendBar" aria-label="顏色說明" hidden>
@@ -215,7 +215,7 @@ const escHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 // 1. 深淺色手動切換（自動／淺色／深色）
 const THEME_MODES=["auto","light","dark"];
 const THEME_LABELS={auto:"🌓 自動",light:"☀️ 淺色",dark:"🌙 深色"};
-let curTheme="auto";
+let curTheme="light";
 try{const saved=localStorage.getItem("iching_theme");if(THEME_MODES.includes(saved))curTheme=saved}catch(e){}
 function applyTheme(mode){
  curTheme=mode;
