@@ -105,6 +105,21 @@ section.link-card{border:2px solid var(--me);grid-column:1/-1}
 .yaod ul{margin:6px 0 2px;font-size:14px}
 .d-note{margin:16px 0 0;padding:10px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 6px 6px 0;font-size:13.5px;color:var(--mute)}
 .d-note p{margin:4px 0;color:var(--mute)}
+.source-banner{margin:0 0 12px;padding:12px 14px;border-radius:8px;border:1.5px solid var(--k,var(--me));border-left:5px solid var(--k,var(--me));background:color-mix(in srgb,var(--k,var(--me)) 6%,var(--card));color:var(--fg)}
+.source-banner .sb-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--k,var(--me));border:1px solid currentColor;background:color-mix(in srgb,var(--k,var(--me)) 10%,var(--card));margin-bottom:6px}
+.source-banner h3{margin:0 0 4px;font-size:16px;color:var(--k,var(--me))}
+.source-banner p{margin:4px 0;font-size:14px;color:var(--fg)}
+.source-banner .sb-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fork-card{grid-column:1/-1;border:2px solid var(--accent);border-top-width:5px;background:color-mix(in srgb,var(--accent) 3.5%,var(--card));border-radius:8px;padding:16px}
+.fork-card>p:first-child{color:var(--accent);font-weight:700;margin-bottom:4px}
+.fork-card>h2{color:var(--accent);margin-bottom:6px}
+.fork-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media (max-width:520px){.fork-grid{grid-template-columns:1fr}}
+.fork-opt{padding:12px 14px;border-radius:8px;border:1.5px solid var(--k,var(--line));border-left:5px solid var(--k,var(--line));background:color-mix(in srgb,var(--k,transparent) 5%,var(--card));display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.fork-opt h3{margin:0;font-size:15.5px;color:var(--k)}
+.fork-opt p{margin:0;font-size:13.5px;color:var(--fg);line-height:1.55}
+.fork-opt .fork-btns{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.fork-opt .fork-btns button{width:100%;text-align:center}
 
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font-size:12.5px;font-weight:700}
 .legend span{border:1.5px solid currentColor;border-radius:999px;padding:2px 10px;background:color-mix(in srgb,currentColor 12%,var(--card))}
@@ -151,7 +166,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 </nav><p id="progress42" aria-live="polite"></p>
 
 <div id="panel-cast" class="panel" role="tabpanel">
- <p>心裡想好一個問題，由下往上抽六爻。<span style="color:var(--accent)">可從48 大主題任選一題（一次限選一題），或直接自行輸入問題</span>；不選不填直接起卦，會顯示目前主題解讀，並同步對照你所選的九型人格視角。</p>
+ <p>心裡想好一個問題，由下往上抽六爻。<span style="color:var(--accent)">可從48 大主題任選一題（一次限選一題），或直接自行輸入問題</span>；不選不填直接起卦，會顯示目前主題解讀，並同步對照你所選的九型人格視角。起卦完成後，可選擇直接帶入卦象前往「<b>3. 斷卦／解卦建議</b>」看解析，或先到「<b>2. 依現況定卦</b>」用生活經驗交叉比對。</p>
  <label style="display:block;margin-bottom:12px">選擇最像自己的個性（各頁同步）<select id="type2"></select></label>
  <div class="cascade58">
   <label>1. 問題大類（14 類）<select id="group"></select></label>
@@ -175,6 +190,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 </div>
 
 <div id="panel-route" class="panel" role="tabpanel" hidden>
+ <div id="sourceBanner" class="source-banner k-me" aria-live="polite"></div>
  <h2>改善現況的建議/方向</h2>
  <p>上方三卡看「起點卦象、依現況的卦象、解套／新局卦象」的對照與變動幅度；下方詳解看「爻變拆解與可做的小練習」。這是自我反思類比，未經驗證，不宜用來評斷他人。</p>
  <div class="pick">
@@ -187,7 +203,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 
 <div id="panel-test" class="panel" role="tabpanel" hidden>
  <h2 id="ctitle">了解自己的現況（64種生活情境比對）</h2>
- <p id="cdesc">以最近兩週、目前主題的實際經驗回答，<span style="color:var(--accent);font-weight:700">「1. 起卦問事」是「抽出一組卦象來問事」，點選以下「看看比較像哪一卦」是「回答以下問題,用你最近的實際生活經驗，請你從依照分數順序候選卦中挑出最像你現況描述的那一卦」</span>。如果你已經在「1. 起卦問事」抽完卦、不想再做現況比對，其實也可以直接點擊起卦卡片裡的「以本次本卦生成專屬改善與行動計畫」一鍵帶入，不必硬性經過「2. 現況定卦」。</p>
+ <p id="cdesc"><b>為什麼抽完卦還要做「2. 依現況定卦」？</b>「1. 起卦問事」提供的是隨機抽出的<b>卦象視角</b>（看局勢與轉化線索），但抽中某個卦不代表你這兩週的真實行為已經走到那個狀態；本頁則用最近兩週的實際生活經驗進行<b>現實校準</b>，幫你確認哪一卦最貼近現況、避免只憑單一卦象下定論。<b>（此為選修交叉驗證步驟：若你對剛抽出的卦已經很有感覺，可直接點擊起卦結果下方路線 B 的「以本卦前往 3. 斷卦／解卦建議」一鍵帶入，不必硬性經過本頁。）</b></p>
  <div class="pick">
   <label>個性類型<select id="type3"></select></label>
   <label>主題<select id="carea"></select></label>
@@ -356,7 +372,7 @@ $("customQ").addEventListener("input",()=>{
  $("out").innerHTML="";
  updateQHint();
 });
-$("clearQ").onclick=()=>{AREAS.forEach((_,j)=>{$("q"+j).value=""});if($("singleQ58"))$("singleQ58").value="";$("customQ").value="";lastCast58=null;$("out").innerHTML="";$("coins4").innerHTML="";updateQHint()};
+$("clearQ").onclick=()=>{AREAS.forEach((_,j)=>{$("q"+j).value=""});if($("singleQ58"))$("singleQ58").value="";$("customQ").value="";lastCast58=null;$("out").innerHTML="";$("coins4").innerHTML="";const preBtn=$("panel-cast").querySelector('[data-next42="test"]');if(preBtn)preBtn.hidden=false;updateQHint()};
 
 const toss4=()=>Array.from(crypto.getRandomValues(new Uint8Array(3)),n=>2+(n&1));
 let throws4=[];
@@ -515,8 +531,34 @@ function cast(reuse58){
   (asked?`<section style="grid-column:1/-1"><p>你的問題・${qLabel}</p><h2>${escHtml(asked.q)}</h2></section>`:"")
   +card("本卦",a,v,null,null,"now").replace("</section>",explain(a,"本卦：看目前的處境。")+"</section>")
   +(x?card('之卦<span class="term-note">象徵性轉變方向</span>',a^x,null,null,null,"next").replace("</section>",explain(a^x,"之卦（象徵性轉變方向）：看變爻之後象徵性轉變方向。")+"</section>"):`<section class="k-now"><p class="k-now">無變爻・守本卦</p><h2 class="k-now">無變爻（不代表現實穩定）</h2><p>目前沒有變爻，重點先看本卦的當下狀態與應對。</p></section>`)
-  +link.html.replace('</div>\n </section>',` <button type="button" class="jump-btn" data-adopt-cast="${hIdxA}">✨ 以本次本卦【${N[hIdxA]}卦】生成專屬改善與行動計畫</button>${hIdxB!==null?` <button type="button" class="jump-btn" data-adopt-cast="${hIdxB}">或改用之卦【${N[hIdxB]}卦】帶入</button>`:""}</div>\n </section>`)
-  +`<details style="grid-column:1/-1;margin-top:4px"><summary style="cursor:pointer;font-weight:700;color:var(--mute);padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px">展開延伸參考卦象（互卦・錯卦・綜卦）</summary><div class="out" style="margin-top:10px">${card("互卦",((a>>1)&7)|(((a>>2)&7)<<3))+card("錯卦",a^63)+card("綜卦",Array.from({length:6},(_,i)=>((a>>i)&1)<<(5-i)).reduce((u,v)=>u|v,0))}</div></details>`;
+  +link.html
+  +`<details style="grid-column:1/-1;margin-top:4px"><summary style="cursor:pointer;font-weight:700;color:var(--mute);padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px">展開延伸參考卦象（互卦・錯卦・綜卦）</summary><div class="out" style="margin-top:10px">${card("互卦",((a>>1)&7)|(((a>>2)&7)<<3))+card("錯卦",a^63)+card("綜卦",Array.from({length:6},(_,i)=>((a>>i)&1)<<(5-i)).reduce((u,v)=>u|v,0))}</div></details>`
+  +`<section class="fork-card" aria-label="起卦完成後的下一步選擇">
+   <p>起卦完成・選擇你的下一步路線</p>
+   <h2>接下來，你想怎麼深入解讀？</h2>
+   <p style="margin-bottom:6px"><b>為什麼抽完卦還可以做「2. 依現況定卦」？</b>起卦提供的是「<b>卦象視角</b>」，但抽中某個卦不代表這兩週的真實行為已經走到那個狀態；「2. 依現況定卦」則是<b>選修的現實校準步驟</b>，幫你用實際生活經驗驗證哪一卦最貼近現況。</p>
+   <div class="fork-grid">
+    <div class="fork-opt k-adj">
+     <div>
+      <h3>路線 A｜先交叉比對生活現況（選修校準）</h3>
+      <p><b>適合情況：</b>抽到本卦／之卦／互卦等多個卦象拿不定主意，或想驗證「抽到的卦」與「最近兩週的實際行為」是否對得上，避免只憑單一卦象下定論。</p>
+     </div>
+     <div class="fork-btns">
+      <button type="button" data-next42="test" style="background:var(--adj);color:var(--on)">前往 2. 依現況定卦（現實校準） →</button>
+     </div>
+    </div>
+    <div class="fork-opt k-now">
+     <div>
+      <h3>路線 B｜直接帶入卦象看解讀（免做測驗）</h3>
+      <p><b>適合情況：</b>對剛抽出的「本卦」或「之卦」已經很有感覺，不想另外做生活情境比對，想直接查看解套思路、逐爻拆解與九型盲點提醒。</p>
+     </div>
+     <div class="fork-btns">
+      <button type="button" data-adopt-cast="${hIdxA}" style="background:var(--now);color:var(--on)">✨ 以本卦【${N[hIdxA]}卦】前往 3. 斷卦／解卦建議 →</button>
+      ${hIdxB!==null?`<button type="button" class="sub" data-adopt-cast="${hIdxB}" style="border-color:var(--next);color:var(--next);font-weight:700">或以之卦【${N[hIdxB]}卦】前往 3. 斷卦／解卦建議 →</button>`:""}
+     </div>
+    </div>
+   </div>
+  </section>`;
 
  const focus=k>=0?k:+$("area").value, inner=$("inner").value==="auto"?(focus>=24?RECOMMEND[focus-24]:focus):+$("inner").value;
  const it=TOPICS[inner], ot=TOPICS[focus], profile=P[+$("type2").value][0];
@@ -832,7 +874,7 @@ const periods4=["目前","未來一週","未來一個月","未來三個月","未
 function preview4(){const e=$("event4").value.trim(), q=`關於「${e||scenes4[+$ ("scene4").value]}」，想了解${periods4[+$ ("period4").value]}的情況，${prompts4[+$ ("mode4").value]}`;$("preview4").textContent=q;$("quality4").textContent=/癌症|死亡|股票|樂透|官司|自殺|背叛|疾病/.test(e)?"提醒：不可用卦象判定疾病、他人行為、投資或法律結果；請核對事實並尋求專業協助。":e.length<4?"建議補充一件發生了什麼事，避免同時詢問多件事。":"已包含事件、時間及我想知道什麼；仍需以事實檢驗。";return q}
 ["scene4","mode4","period4","event4"].forEach(id=>$(id).addEventListener("input",preview4));
 $("apply4").onclick=()=>{$("customQ").value=preview4();$("customQ").dispatchEvent(new Event("input"));showToast58("✓ 已套用至自訂提問");};
-function renderCastFull58(reuse){cast(reuse);const pos=["開始與動機","基礎與資源","瓶頸與衝突","外在環境與合作","決策與責任","收尾與分寸"];const labels=["本卦：檢視現況","變卦：準備可能變化","互卦：探索未注意因素","錯卦：考慮相反觀點","綜卦：重新理解立場"];$("out").insertAdjacentHTML("beforeend",`<details style="grid-column:1/-1"><summary style="cursor:pointer;font-weight:700;color:var(--adj);padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px">展開六爻位置與五卦反思導航</summary><section class="link-card k-adj" style="margin-top:8px"><h2>六爻與五卦反思導航</h2>${labels.map(x=>`<p>${x}</p>`).join("")}<h3>六爻位置（現代反思模型）</h3>${pos.map((x,i)=>`<p>${POS[i]}爻：${x}${throws4[i]&&[6,9].includes(throws4[i].reduce((a,b)=>a+b,0))?"・動爻":""}</p>`).join("")}<p>請記錄一項可驗證事實、一項替代解釋及一項本週行動。</p></section></details>`);saved42.cast=SUMMARIES.cast;render42();}
+function renderCastFull58(reuse){cast(reuse);const pos=["開始與動機","基礎與資源","瓶頸與衝突","外在環境與合作","決策與責任","收尾與分寸"];const labels=["本卦：檢視現況","變卦：準備可能變化","互卦：探索未注意因素","錯卦：考慮相反觀點","綜卦：重新理解立場"];const forkEl=$("out").querySelector(".fork-card");const navHtml=`<details style="grid-column:1/-1"><summary style="cursor:pointer;font-weight:700;color:var(--adj);padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px">展開六爻位置與五卦反思導航</summary><section class="link-card k-adj" style="margin-top:8px"><h2>六爻與五卦反思導航</h2>${labels.map(x=>`<p>${x}</p>`).join("")}<h3>六爻位置（現代反思模型）</h3>${pos.map((x,i)=>`<p>${POS[i]}爻：${x}${throws4[i]&&[6,9].includes(throws4[i].reduce((a,b)=>a+b,0))?"・動爻":""}</p>`).join("")}<p>請記錄一項可驗證事實、一項替代解釋及一項本週行動。</p></section></details>`;if(forkEl)forkEl.insertAdjacentHTML("beforebegin",navHtml);else $("out").insertAdjacentHTML("beforeend",navHtml);const preBtn=$("panel-cast").querySelector('[data-next42="test"]:not(.fork-card [data-next42])');if(preBtn)preBtn.hidden=true;saved42.cast=SUMMARIES.cast;render42();}
 $("go").onclick=()=>{ensure42();renderCastFull58(false);showToast58("✓ 起卦完成！已同步更新九型對照");};
 preview4();
 // 整合流程：以同一個性與主題為範圍，保留結果快照。
@@ -845,7 +887,7 @@ function render42(){ensure42();const k=+$('area').value;const r=R[+$('type').val
 $("combined42").innerHTML=[["問事情","cast"],["了解自己的現況","test"],["找改善方法","route"]].map(([label,key])=>`<section><h3>${label}</h3><p style="white-space:pre-wrap">${escHtml(saved42[key]||"尚未完成，可先前往該分頁。")}</p><button type="button" class="jump-btn" data-next42="${key}">前往${label}</button></section>`).join("");
 if(!$("days42").children.length){const tasks=days42.slice();tasks[4]=`嘗試一個小而安全的新做法：${TOPICS[k][3]}。`;if(saved42.route)tasks[5]=`回顧新做法：${WEEK[r[3]][k]}。`;$("days42").innerHTML=tasks.map((t,i)=>`<label style="display:block;margin:10px 0"><input type="checkbox"> 第${i+1}天：${escHtml(t)}</label>`).join("");}}
 function next42(id,label,target){const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.next42=target;$(id).append(b)}
-next42("panel-cast","下一步：依現況定卦","test");next42("panel-test","下一步：找改善方法","route");
+next42("panel-cast","直接前往 2. 依現況定卦（不先起卦）","test");next42("panel-test","下一步：找改善方法","route");
 const rb=document.createElement("button");rb.type="button";rb.textContent="採用拆解與練習建議，前往行動計畫";$("panel-route").append(rb);rb.onclick=()=>{ensure42();saved42.route=SUMMARIES.route;$("days42").innerHTML="";switchTab("plan");render42()};
 
 const oldJudge42=$("judge").onclick;$("judge").onclick=()=>{ensure42();oldJudge42();saved42.test=SUMMARIES.test;render42()};
@@ -892,7 +934,7 @@ let items5=[], result5=null, follow5=false;
 const context5=()=>[$('type3').value,$('carea').value,$('mode44').value].join('|');
 function renderQuestions5(){ $('checks').innerHTML=items5.map((q,i)=>`<div class="ck" style="display:block" data-row5="${i}"><span>${i+1}. ${escHtml(q.q)}</span><select data-i="${i}" aria-label="第${i+1}題">${[['','尚未回答'],['yes','符合'],['no','不符合'],['unsure','不確定'],['na','不適用']].map(([v,l])=>`<option value="${v}" ${q.a===v?'selected':''}>${l}</option>`).join('')}</select></div>`).join(''); updateCheckCount(); filter5(); }
 function filter5(){ $('checks').querySelectorAll('[data-row5]').forEach(e=>e.hidden=$('onlyCore').checked&&!!items5[+e.dataset.row5].a); }
-function reset5(){result5=null;follow5=false;items5=[];const n=+$('mode44').value;if(n===16){const core16=[[0,1],[1,0],[2,0],[3,0],[4,1],[5,1],[6,0],[7,0],[8,0],[9,0],[10,0],[11,0],[2,1],[6,2],[9,3],[11,7]];for(const [d,j] of core16)items5.push({d,q:prompts5[d][j],a:''});}else{for(let i=0;i<n;i++){let d=i%12,j=Math.floor(i/12);items5.push({d,q:prompts5[d][j],a:''});}} $('ctitle').textContent='了解自己的現況（64種生活情境比對）';$('cdesc').innerHTML='以最近兩週、目前主題的實際經驗回答，<span style="color:var(--accent);font-weight:700">「1. 起卦問事」是「抽出一組卦象來問事」，點選以下「看看比較像哪一卦」是「回答以下問題,用你最近的實際生活經驗，請你從依照分數順序候選卦中挑出最像你現況描述的那一卦」</span>。如果你已經在「1. 起卦問事」抽完卦、不想再做現況比對，其實也可以直接點擊起卦卡片裡的「以本次本卦生成專屬改善與行動計畫」一鍵帶入，不必硬性經過「2. 現況定卦」。';$('cresult').innerHTML='';$('cstale').style.display='none';SUMMARIES.test='';saved42.test='';saved42.route='';$('days42').innerHTML='';renderQuestions5(); }
+function reset5(){result5=null;follow5=false;items5=[];const n=+$('mode44').value;if(n===16){const core16=[[0,1],[1,0],[2,0],[3,0],[4,1],[5,1],[6,0],[7,0],[8,0],[9,0],[10,0],[11,0],[2,1],[6,2],[9,3],[11,7]];for(const [d,j] of core16)items5.push({d,q:prompts5[d][j],a:''});}else{for(let i=0;i<n;i++){let d=i%12,j=Math.floor(i/12);items5.push({d,q:prompts5[d][j],a:''});}} $('ctitle').textContent='了解自己的現況（64種生活情境比對）';$('cdesc').innerHTML='<b>為什麼抽完卦還要做「2. 依現況定卦」？</b>「1. 起卦問事」提供的是隨機抽出的<b>卦象視角</b>（看局勢與轉化線索），但抽中某個卦不代表你這兩週的真實行為已經走到那個狀態；本頁則用最近兩週的實際生活經驗進行<b>現實校準</b>，幫你確認哪一卦最貼近現況、避免只憑單一卦象下定論。<b>（此為選修交叉驗證步驟：若你對剛抽出的卦已經很有感覺，可直接點擊起卦結果下方路線 B 的「以本卦前往 3. 斷卦／解卦建議」一鍵帶入，不必硬性經過本頁。）</b>';$('cresult').innerHTML='';$('cstale').style.display='none';SUMMARIES.test='';saved42.test='';saved42.route='';$('days42').innerHTML='';renderQuestions5(); }
 function score5(items){let sums=Array(12).fill(0),counts=Array(12).fill(0);for(const q of items)if(['yes','no'].includes(q.a)){counts[q.d]++;sums[q.d]+=q.a==='yes'?100:0;}let values=sums.map((v,i)=>counts[i]?v/counts[i]:null);let ranks=profiles5.map((p,i)=>({i,score:100-values.reduce((a,v,j)=>a+(v===null?0:Math.abs(v-p[j])),0)/Math.max(1,counts.filter(Boolean).length)})).sort((a,b)=>b.score-a.score||a.i-b.i);return {values,counts,ranks,n:counts.reduce((a,b)=>a+b,0)};}
 function assess5(){let r=score5(items5);let enough=r.counts.every(v=>v>=1)&&r.n>=Math.ceil(items5.filter(q=>q.d!==undefined).length*.5);let top=r.ranks[0],gap=top.score-r.ranks[1].score;result5=enough?{...r,key:context5(),ambiguous:gap<4}:null;let msg=!enough?'線索不足：每項至少一個有效回答，總有效回答至少一半。':gap<4?'多個卦象接近，暫不指定單一現況。':`較接近 ${N[top.i]} 卦`;let bar=(n,v)=>`<p>${escHtml(n)}：${v===null?'資料不足':Math.round(v)+'%'}</p>${v===null?'':`<progress max="100" value="${v}" style="width:100%"></progress>`}`;$('cresult').innerHTML=`<section style="grid-column:1/-1"><h2>${msg}</h2><p>有效基本回答 ${r.n}/${items5.filter(q=>q.d!==undefined).length}。分數為人工規則相似度，非機率。</p><h3>12項特質/能力指標</h3>${r.values.map((v,i)=>bar(axes5[i],v)).join('')}${enough?`<h3>前八卦</h3>${r.ranks.slice(0,8).map(x=>bar(N[x.i]+'・'+I[x.i][0],x.score)).join('')}<details><summary>查看全部64卦及分數</summary>${r.ranks.map(x=>`<p>${x.i+1}. ${N[x.i]} ${Math.round(x.score)}% — ${escHtml(I[x.i][0])}</p>`).join('')}</details>${!follow5&&+$('mode44').value<128?'<button id="follow5">智慧追問（12題）</button>':''}<p>個性反思：${growth5[+$('type3').value]}</p>`:''}<button class="copy-btn" data-copy="test">複製摘要</button></section>`;SUMMARIES.test=enough?[AREAS[+$('carea').value],msg,...r.ranks.slice(0,3).map(x=>N[x.i]+' '+Math.round(x.score)+'%'),...r.values.map((v,i)=>axes5[i]+' '+Math.round(v)+'%')].join('\n'):'';saved42.test=SUMMARIES.test;saved42.route='';$('days42').innerHTML='';$('cstale').style.display='none';render42();showRoute5();if($('follow5'))$('follow5').onclick=()=>{follow5=true;let top=r.ranks.slice(0,8);let order=axes5.map((_,d)=>({d,v:Math.max(...top.map(x=>profiles5[x.i][d]))-Math.min(...top.map(x=>profiles5[x.i][d]))})).sort((a,b)=>b.v-a.v);for(let i=0;i<12;i++){let d=order[i%6].d,j=prompts5[d].findIndex(q=>!items5.some(x=>x.d===d&&x.q===q));if(j>=0)items5.push({d,q:prompts5[d][j],a:''});}result5=null;saved42.test='';saved42.route='';$('cresult').innerHTML='';$('days42').innerHTML='';renderQuestions5();render42();showRoute5();};}
 const route5=document.createElement('section');$('route').before(route5);
@@ -969,10 +1011,50 @@ function follow54(r){let picks=[];const missing=r.counts.map((v,d)=>v?null:d).fi
 function assess54(){const r=score5(items5),enough=r.counts.every(Boolean)&&r.n>=Math.ceil(+$('mode44').value/2),gap=r.ranks[0].score-r.ranks[1].score;selected54=null;castPickedHex56=null;result5=enough?{...r,key:context5(),ambiguous:gap<4}:null;const msg=!enough?'線索不足，請補足特質/能力指標':gap<4?'候選卦接近，請比較或補問':'較接近 '+N[r.ranks[0].i]+' 卦';$('cresult').innerHTML=`<section style="grid-column:1/-1"><h2>${msg}</h2><p>有效基本回答 ${r.n}；專屬回答 ${r.extra}。分數不是機率。</p><details><summary>12項特質/能力指標</summary>${r.values.map((v,i)=>`<p>${axes5[i]}：${v===null?'缺少資料':Math.round(v)}</p>`).join('')}</details>${enough?`<h3>最貼近你近況的 8 種狀態（可自行點選採用）</h3><p style="font-size:14px;color:var(--mute);margin-bottom:8px">系統依你的回答列出相似度最高的前 8 個卦象。若第 1 名與其他狀態分數接近，可依實際感受點擊「採用此方向」作為後續改善與行動計畫的依據。</p>${r.ranks.slice(0,8).map(x=>`<p>${N[x.i]} ${x.score.toFixed(2)} 分 ${escHtml(I[x.i][0])} <button type="button" class="sub" data-pick54="${x.i}">採用此卦</button></p>`).join('')}<details><summary>展開完整 64 種生活情境相似度排行</summary>${r.ranks.map(x=>`<p>${N[x.i]} ${x.score.toFixed(2)}（基礎 ${x.base.toFixed(1)}）</p>`).join('')}</details>`:''}<button type="button" class="sub" id="follow54">${enough?'再比較：智慧追問（最多8題）':'補足缺少指標（最多8題）'}</button><p>可以停止追問；相近分數不必強制定卦。</p></section>`;$('follow54').onclick=()=>follow54(r);$('cstale').style.display='none';SUMMARIES.test=saved42.test=enough?msg+'\n'+r.ranks.slice(0,3).map(x=>N[x.i]+' '+x.score.toFixed(2)).join('、'):'';showRoute5();render42();persist54();}
 assess5=assess54;$('judge').onclick=assess54;
 $('cresult').onclick=e=>{const b=e.target.closest('[data-pick54]');if(!b||!result5)return;selected54=+b.dataset.pick54;castPickedHex56=null;const hitRank=Array.isArray(result5.ranks)?result5.ranks.find(x=>x.i===selected54):null;selectedPickLabel592=hitRank?`${hitRank.castRole?'['+hitRank.castRole+'] ':''}${N[hitRank.i]} ${hitRank.score.toFixed(2)} 分 ${I[hitRank.i][0]}`:`${N[selected54]}卦 ${I[selected54][0]}`;showRoute5();render42();persist54();b.textContent='✓ 已採用此卦';showToast58('✓ 已採用「'+selectedPickLabel592+'」作為改善方向');};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-adopt-cast]');if(!b)return;castPickedHex56=+b.dataset.adoptCast;selected54=null;showRoute5();render42();persist54();switchTab('plan');document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});showToast58('✨ 已帶入「'+N[castPickedHex56]+'卦」並生成專屬行動計畫');});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-adopt-cast]');if(!b)return;castPickedHex56=+b.dataset.adoptCast;selected54=null;showRoute5();render42();persist54();switchTab('route');document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});showToast58('✨ 已帶入「'+N[castPickedHex56]+'卦」前往 3. 斷卦／解卦建議');});
 function chosen54(){if(selected54!==null)return selected54;if(castPickedHex56!==null)return castPickedHex56;return result5?(result5.ambiguous?null:result5.ranks[0].i):null;}
-showRoute5=function(){SUMMARIES.route=saved42.route='';const h=chosen54(),k=+$('carea').value,t=+$('type3').value;if(h===null&&!result5){route5.innerHTML='<p>尚未完成「1. 起卦問事」帶入或「2. 現況定卦」評估，可先使用下方九型固定路線與知識庫探索。</p>';return;}const low=result5?result5.values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v).slice(0,2):[];const pickDetailTag=(typeof selectedPickLabel592==='string'&&selectedPickLabel592)?selectedPickLabel592:(selected54!==null?`${N[selected54]}卦 ${I[selected54][0]}`:'');
-const sourceTag=selected54!==null?`依你選定的${pickDetailTag}建議/方向`:castPickedHex56!==null?'依「1. 起卦問事」帶入的卦象建議/方向':'依「2. 現況定卦」評估最高相似卦建議/方向';route5.innerHTML=`<h2>${sourceTag}</h2>${low.length?`<p>可優先探索特質/能力指標：${low.map(x=>axes5[x.i]).join('、')}。</p>`:''}${h===null?'<p>候選卦接近，尚未選定方向。以下為共同建議：記錄事實、尋求支持、採取安全小步驟。</p>':detail53(k,h,t)+`<details><summary>人格成長分析</summary>${detail52(h,t)}</details>`}`;SUMMARIES.route=saved42.route=h===null?`【動態現況建議】${sourceTag}：候選卦接近，建議先記錄事實、尋求支持、採取安全小步驟。`:`【動態現況建議】${sourceTag}：${N[h]}卦（${I[h][0]}）\n- 具體改善（${AREAS[k]}）：${knowledge53[k*64+h].action}\n- 行為盲點提醒：${knowledge52[h*9+t].blind}\n- 人格成長練習：${knowledge52[h*9+t].action}`;};
+function renderSourceBanner(h,k,t){
+ const sb=$('sourceBanner');if(!sb)return;
+ if(castPickedHex56!==null && h!==null){
+  sb.className='source-banner k-now';
+  const castRole = lastCast58 ? (hexFullName(lastCast58.a).n-1===h ? '本卦' : (lastCast58.x && hexFullName(lastCast58.a^lastCast58.x).n-1===h ? '之卦' : '起卦卦象')) : '起卦帶入';
+  const qInfo = asked && asked.q ? `｜提問：「${escHtml(asked.q)}」` : `｜主題：${escHtml(AREAS[k])}`;
+  sb.innerHTML=`<span class="sb-badge">📌 依據來源：1. 起卦問事（抽卦帶入）</span>
+   <h3>目前斷卦／解卦建議依據：【${castRole}】${hexFullNameByIndex(h)}（${escHtml(I[h][0])}）</h3>
+   <p>對照個性：${t+1} 型 ${escHtml(TYPES[t])}${qInfo}。若想改用生活情境比對結果，可前往「2. 依現況定卦」完成評估或點選採用其他卦象。</p>
+   <div class="sb-acts"><button type="button" class="sub" data-next42="cast">查看原起卦結果</button><button type="button" class="sub" data-next42="test">前往 2. 依現況定卦</button></div>`;
+  return `【建議依據】1. 起卦問事（${castRole}・${N[h]}卦 ${I[h][0]}）`;
+ }
+ if(selected54!==null && h!==null){
+  sb.className='source-banner k-adj';
+  const pickTag=(typeof selectedPickLabel592==='string'&&selectedPickLabel592)?selectedPickLabel592:`${N[h]}卦 ${I[h][0]}`;
+  const scopeLabel=(typeof scope59Mode!=='undefined'&&scope59Mode==='cast')?'起卦相關卦（核心 8 題）':`全部 64 卦（${$('mode44').options[$('mode44').selectedIndex]?.text||''}）`;
+  sb.innerHTML=`<span class="sb-badge">📌 依據來源：2. 依現況定卦（手動點選採用）</span>
+   <h3>目前斷卦／解卦建議依據：${escHtml(pickTag)}</h3>
+   <p>比對範圍：${escHtml(scopeLabel)}｜對照個性：${t+1} 型 ${escHtml(TYPES[t])}｜主題：${escHtml(AREAS[k])}。</p>
+   <div class="sb-acts"><button type="button" class="sub" data-next42="test">返回 2. 依現況定卦調整</button>${lastCast58?'<button type="button" class="sub" data-next42="cast">查看 1. 起卦問事</button>':''}</div>`;
+  return `【建議依據】2. 依現況定卦（手動採用・${pickTag}）`;
+ }
+ if(result5){
+  sb.className='source-banner k-adj';
+  const scopeLabel=(typeof scope59Mode!=='undefined'&&scope59Mode==='cast')?'起卦相關卦（核心 8 題）':`全部 64 卦（${$('mode44').options[$('mode44').selectedIndex]?.text||''}）`;
+  const topHex=result5.ranks&&result5.ranks[0]?result5.ranks[0]:null;
+  const statusDesc=h!==null&&topHex?`最高相似卦【${N[h]}卦 ${I[h][0]}（${topHex.score.toFixed(2)} 分）】`:'候選卦分數接近（尚未指定單一卦象）';
+  sb.innerHTML=`<span class="sb-badge">📌 依據來源：2. 依現況定卦（自動評估結果）</span>
+   <h3>目前斷卦／解卦建議依據：${escHtml(statusDesc)}</h3>
+   <p>比對範圍：${escHtml(scopeLabel)}｜對照個性：${t+1} 型 ${escHtml(TYPES[t])}｜主題：${escHtml(AREAS[k])}。你也可以回到「2. 依現況定卦」從前 8 名候選卦中手動點選「採用此卦」。</p>
+   <div class="sb-acts"><button type="button" class="sub" data-next42="test">前往 2. 依現況定卦挑選候選卦</button></div>`;
+  return `【建議依據】2. 依現況定卦（${statusDesc}）`;
+ }
+ sb.className='source-banner k-me';
+ sb.innerHTML=`<span class="sb-badge">📌 依據來源：預設九型人格固定路線（尚未帶入起卦或現況定卦）</span>
+  <h3>目前顯示：${t+1} 型 ${escHtml(TYPES[t])} × 【${escHtml(AREAS[k])}】預設路線</h3>
+  <p>尚未偵測到「1. 起卦問事」帶入或「2. 依現況定卦」評估結果。完成任一步驟後，此處會自動標示你的專屬斷卦／解卦依據。</p>
+  <div class="sb-acts"><button type="button" class="sub" data-next42="cast">前往 1. 起卦問事</button><button type="button" class="sub" data-next42="test">前往 2. 依現況定卦</button></div>`;
+ return `【建議依據】預設九型人格固定路線（${t+1} 型 ${TYPES[t]}・${AREAS[k]}）`;
+}
+showRoute5=function(){SUMMARIES.route=saved42.route='';const h=chosen54(),k=+$('carea').value,t=+$('type3').value;const bannerSummary=renderSourceBanner(h,k,t);if(h===null&&!result5){route5.innerHTML='<p>尚未完成「1. 起卦問事」帶入或「2. 依現況定卦」評估，可先使用下方九型固定路線與知識庫探索。</p>';return;}const low=result5?result5.values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v).slice(0,2):[];const pickDetailTag=(typeof selectedPickLabel592==='string'&&selectedPickLabel592)?selectedPickLabel592:(selected54!==null?`${N[selected54]}卦 ${I[selected54][0]}`:'');
+const sourceTag=selected54!==null?`依你選定的${pickDetailTag}建議/方向`:castPickedHex56!==null?'依「1. 起卦問事」帶入的卦象建議/方向':'依「2. 現況定卦」評估最高相似卦建議/方向';route5.innerHTML=`<h2>${sourceTag}</h2>${low.length?`<p>可優先探索特質/能力指標：${low.map(x=>axes5[x.i]).join('、')}。</p>`:''}${h===null?'<p>候選卦接近，尚未選定方向。以下為共同建議：記錄事實、尋求支持、採取安全小步驟。</p>':detail53(k,h,t)+`<details><summary>人格成長分析</summary>${detail52(h,t)}</details>`}`;SUMMARIES.route=saved42.route=h===null?`${bannerSummary}\n【動態現況建議】${sourceTag}：候選卦接近，建議先記錄事實、尋求支持、採取安全小步驟。`:`${bannerSummary}\n【動態現況建議】${sourceTag}：${N[h]}卦（${I[h][0]}）\n- 具體改善（${AREAS[k]}）：${knowledge53[k*64+h].action}\n- 行為盲點提醒：${knowledge52[h*9+t].blind}\n- 人格成長練習：${knowledge52[h*9+t].action}`;};
 for(const id of ['use52','use53']){const old=$(id).onclick;$(id).onclick=()=>{const h=chosen54();if(h===null){alert('請先完成評估並確認候選方向。');return;}if(id==='use52'){$('h52').value=h;$('t52').value=$('type3').value;view52()}else{$('h53').value=h;$('a53').value=$('carea').value;$('t53').value=$('type3').value;view53()}}}
 // Preserve plan progress by topic and duration, independent of assessment refresh.
 reset42=function(){saved42.cast='';context42=key42();};
