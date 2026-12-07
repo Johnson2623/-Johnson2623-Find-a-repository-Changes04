@@ -548,7 +548,7 @@ function cast(reuse58){
       <p><b>適合情況：</b>抽到本卦／之卦／互卦等多個卦象拿不定主意，或想驗證「抽到的卦」與「最近兩週的實際行為」是否對得上，避免只憑單一卦象下定論。</p>
      </div>
      <div class="fork-btns">
-      <button type="button" data-next42="test" data-fork-test59="1" style="background:var(--adj);color:var(--on)">前往 2. 依現況定卦（現實校準） →</button>
+      <button type="button" data-next42="test" data-fork-test59="1" style="background:var(--adj);color:var(--on)">前往 2. 依現況定卦（起卦 + 現實校準） →</button>
      </div>
     </div>
     <div class="fork-opt k-now">
@@ -1219,7 +1219,7 @@ function setScope59Mode(nextScope, silent){
 $('scope59').onchange = ()=>setScope59Mode($('scope59').value, false);
 
 // Listen to clicks on:
-// 1) Fork card button "前往 2. 依現況定卦（現實校準） →" (data-fork-test59) -> set scope59 to 'cast'
+// 1) Fork card button "前往 2. 依現況定卦（起卦 + 現實校準） →" (data-fork-test59) -> set scope59 to 'cast'
 // 2) Tab "2. 依現況定卦" (data-tab="test") or pre-cast button (data-next42="test" outside fork-card) -> if !lastCast58, force scope59 to 'all'
 document.addEventListener('click', e=>{
  const forkTestBtn = e.target.closest('[data-fork-test59]');
