@@ -265,12 +265,18 @@ function hexFullNameByIndex(idx){
 
 
 // 2. 分頁導覽切換
+function scrollToTop592(){
+ try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}
+ document.documentElement.scrollTop=0;
+ document.body.scrollTop=0;
+}
 function switchTab(name){
  document.querySelectorAll('.tabs [role="tab"]').forEach(btn=>{
   const on=btn.dataset.tab===name;
   btn.setAttribute("aria-selected",on?"true":"false");
  });
  ["cast","route","test","plan"].forEach(p=>{$("panel-"+p).hidden=p!==name});
+ scrollToTop592();
 }
 document.querySelectorAll('.tabs [role="tab"]').forEach(btn=>{
  btn.onclick=()=>switchTab(btn.dataset.tab);
@@ -305,7 +311,6 @@ document.addEventListener("click",e=>{
  if(jp){
   syncArea(jp.dataset.jumpArea);
   switchTab("route");
-  document.querySelector(".tabs").scrollIntoView({behavior:"smooth",block:"start"});
  }
 });
 
@@ -1010,7 +1015,7 @@ function follow54(r){let picks=[];const missing=r.counts.map((v,d)=>v?null:d).fi
 function assess54(){const r=score5(items5),enough=r.counts.every(Boolean)&&r.n>=Math.ceil(+$('mode44').value/2),gap=r.ranks[0].score-r.ranks[1].score;selected54=null;castPickedHex56=null;result5=enough?{...r,key:context5(),ambiguous:gap<4}:null;const msg=!enough?'線索不足，請補足特質/能力指標':gap<4?'候選卦接近，請比較或補問':'較接近 '+N[r.ranks[0].i]+' 卦';$('cresult').innerHTML=`<section style="grid-column:1/-1"><h2>${msg}</h2><p>有效基本回答 ${r.n}；專屬回答 ${r.extra}。分數不是機率。</p><details><summary>12項特質/能力指標</summary>${r.values.map((v,i)=>`<p>${axes5[i]}：${v===null?'缺少資料':Math.round(v)}</p>`).join('')}</details>${enough?`<h3>最貼近你近況的 8 種狀態（可自行點選採用）</h3><p style="font-size:14px;color:var(--mute);margin-bottom:8px">系統依你的回答列出相似度最高的前 8 個卦象。若第 1 名與其他狀態分數接近，可依實際感受點擊「採用此方向」作為後續改善與行動計畫的依據。</p>${r.ranks.slice(0,8).map(x=>`<p>${N[x.i]} ${x.score.toFixed(2)} 分 ${escHtml(I[x.i][0])} <button type="button" class="sub" data-pick54="${x.i}">採用此卦</button></p>`).join('')}<details><summary>展開完整 64 種生活情境相似度排行</summary>${r.ranks.map(x=>`<p>${N[x.i]} ${x.score.toFixed(2)}（基礎 ${x.base.toFixed(1)}）</p>`).join('')}</details>`:''}<button type="button" class="sub" id="follow54">${enough?'再比較：智慧追問（最多8題）':'補足缺少指標（最多8題）'}</button><p>可以停止追問；相近分數不必強制定卦。</p></section>`;$('follow54').onclick=()=>follow54(r);$('cstale').style.display='none';SUMMARIES.test=saved42.test=enough?msg+'\n'+r.ranks.slice(0,3).map(x=>N[x.i]+' '+x.score.toFixed(2)).join('、'):'';showRoute5();render42();persist54();}
 assess5=assess54;$('judge').onclick=assess54;
 $('cresult').onclick=e=>{const b=e.target.closest('[data-pick54]');if(!b||!result5)return;selected54=+b.dataset.pick54;castPickedHex56=null;const hitRank=Array.isArray(result5.ranks)?result5.ranks.find(x=>x.i===selected54):null;selectedPickLabel592=hitRank?`${hitRank.castRole?'['+hitRank.castRole+'] ':''}${N[hitRank.i]} ${hitRank.score.toFixed(2)} 分 ${I[hitRank.i][0]}`:`${N[selected54]}卦 ${I[selected54][0]}`;showRoute5();render42();persist54();b.textContent='✓ 已採用此卦';showToast58('✓ 已採用「'+selectedPickLabel592+'」作為改善方向');};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-adopt-cast]');if(!b)return;castPickedHex56=+b.dataset.adoptCast;selected54=null;showRoute5();render42();persist54();switchTab('route');document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});showToast58('✨ 已帶入「'+N[castPickedHex56]+'卦」前往 3. 斷卦／解卦建議');});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-adopt-cast]');if(!b)return;castPickedHex56=+b.dataset.adoptCast;selected54=null;showRoute5();render42();persist54();switchTab('route');showToast58('✨ 已帶入「'+N[castPickedHex56]+'卦」前往 3. 斷卦／解卦建議');});
 function chosen54(){if(selected54!==null)return selected54;if(castPickedHex56!==null)return castPickedHex56;return result5?(result5.ambiguous?null:result5.ranks[0].i):null;}
 function renderSourceBanner(h,k,t){
  const sb=$('sourceBanner');if(!sb)return;
