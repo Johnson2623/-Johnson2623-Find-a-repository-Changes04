@@ -887,7 +887,7 @@ function render42(){ensure42();const k=+$('area').value;const r=R[+$('type').val
 $("combined42").innerHTML=[["問事情","cast"],["了解自己的現況","test"],["找改善方法","route"]].map(([label,key])=>`<section><h3>${label}</h3><p style="white-space:pre-wrap">${escHtml(saved42[key]||"尚未完成，可先前往該分頁。")}</p><button type="button" class="jump-btn" data-next42="${key}">前往${label}</button></section>`).join("");
 if(!$("days42").children.length){const tasks=days42.slice();tasks[4]=`嘗試一個小而安全的新做法：${TOPICS[k][3]}。`;if(saved42.route)tasks[5]=`回顧新做法：${WEEK[r[3]][k]}。`;$("days42").innerHTML=tasks.map((t,i)=>`<label style="display:block;margin:10px 0"><input type="checkbox"> 第${i+1}天：${escHtml(t)}</label>`).join("");}}
 function next42(id,label,target){const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.next42=target;$(id).append(b)}
-next42("panel-cast","直接前往 2. 依現況定卦（不先起卦）","test");next42("panel-test","下一步：找改善方法","route");
+next42("panel-cast","繼續前往 「2. 依現況定卦」（欄位1+2 後定卦）","test");next42("panel-test","下一步：找改善方法","route");
 const rb=document.createElement("button");rb.type="button";rb.textContent="採用拆解與練習建議，前往行動計畫";$("panel-route").append(rb);rb.onclick=()=>{ensure42();saved42.route=SUMMARIES.route;$("days42").innerHTML="";switchTab("plan");render42()};
 
 const oldJudge42=$("judge").onclick;$("judge").onclick=()=>{ensure42();oldJudge42();saved42.test=SUMMARIES.test;render42()};
